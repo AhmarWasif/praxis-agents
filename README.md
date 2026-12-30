@@ -6,9 +6,9 @@ Upload a procedure. Praxis extracts its rules with quotes from the source, desig
 
 **[Try the public demo](https://praxis-agents.vercel.app)**: free, no account, scripted AI replies.
 
-![A paused run: the agents, the trace, and one label waiting for approval](docs/images/run-approval.png)
+![A coordinator and three specialist agents with their handoffs, and one label waiting for approval](docs/images/run-approval.png)
 
-*A run waiting for a decision, in the scripted demo.*
+*The public demo: a coordinator and three specialists, stopped until a person decides on one write. Replies are scripted.*
 
 ## Key architectural decisions
 
