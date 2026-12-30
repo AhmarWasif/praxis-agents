@@ -1,0 +1,677 @@
+{
+ "brief": {
+  "blockers": [
+   {
+    "code": "open_question",
+    "path": "questions.Q1"
+   },
+   {
+    "code": "open_question",
+    "path": "questions.Q2"
+   },
+   {
+    "code": "open_question",
+    "path": "questions.Q3"
+   },
+   {
+    "code": "open_question",
+    "path": "questions.Q4"
+   }
+  ],
+  "brief": {
+   "assumptions": [
+    "The percentage difference keeps its sign, so an invoice lower than the purchase order, by any amount, falls under payment of the invoice total and not under the more-than-10-percent rejection rule.",
+    "The steps are listed with the completeness check first, then the duplicate check, then the comparison of totals; the documents do not state this order."
+   ],
+   "decisions": [],
+   "inputs": [
+    {
+     "description": "Required detail; also used with the invoice number to spot duplicates.",
+     "name": "Supplier name",
+     "section_ids": [
+      "D1-S003",
+      "D1-S005"
+     ]
+    },
+    {
+     "description": "Required detail; used to spot duplicates and named in messages to suppliers.",
+     "name": "Invoice number",
+     "section_ids": [
+      "D1-S003",
+      "D1-S005",
+      "D2-S003"
+     ]
+    },
+    {
+     "description": "Required detail; without it payment is never recommended.",
+     "name": "Purchase order number",
+     "section_ids": [
+      "D1-S003"
+     ]
+    },
+    {
+     "description": "Required detail used in the comparison.",
+     "name": "Invoice total",
+     "section_ids": [
+      "D1-S003",
+      "D1-S004"
+     ]
+    },
+    {
+     "description": "Required detail used in the comparison.",
+     "name": "Purchase order total",
+     "section_ids": [
+      "D1-S003",
+      "D1-S004"
+     ]
+    },
+    {
+     "description": "Required detail.",
+     "name": "Invoice date",
+     "section_ids": [
+      "D1-S003"
+     ]
+    },
+    {
+     "description": "Required detail; the deadline for telling a supplier about a dispute counts from it.",
+     "name": "Receipt date",
+     "section_ids": [
+      "D1-S003",
+      "D1-S006",
+      "D2-S002"
+     ]
+    },
+    {
+     "description": "The clerk says whether an earlier invoice has the same supplier and invoice number.",
+     "name": "Whether an earlier invoice exists",
+     "section_ids": [
+      "D1-S005"
+     ]
+    }
+   ],
+   "needs": [
+    {
+     "description": "Get the invoice and purchase order details typed in by the clerk who received the invoice.",
+     "effect": "read",
+     "id": "N1",
+     "owner_decision": null,
+     "section_ids": [
+      "D1-S002",
+      "D1-S003"
+     ]
+    },
+    {
+     "description": "Find out from the clerk whether an earlier invoice exists with the same supplier and invoice number.",
+     "effect": "read",
+     "id": "N2",
+     "owner_decision": null,
+     "section_ids": [
+      "D1-S005"
+     ]
+    },
+    {
+     "description": "Send an incomplete invoice back to the clerk with a list of the missing details.",
+     "effect": "write",
+     "id": "N3",
+     "owner_decision": null,
+     "section_ids": [
+      "D1-S003"
+     ]
+    },
+    {
+     "description": "Give the recommendation to whoever acts on it; payment is released by the controller.",
+     "effect": "write",
+     "id": "N4",
+     "owner_decision": null,
+     "section_ids": [
+      "D1-S002"
+     ]
+    },
+    {
+     "description": "Tell the buyer when rejection is recommended for a difference of more than 10 percent.",
+     "effect": "write",
+     "id": "N5",
+     "owner_decision": null,
+     "section_ids": [
+      "D1-S004"
+     ]
+    },
+    {
+     "description": "Tell the supplier about a disputed invoice, with the invoice number and reason.",
+     "effect": "write",
+     "id": "N6",
+     "owner_decision": null,
+     "section_ids": [
+      "D1-S006",
+      "D2-S002",
+      "D2-S003"
+     ]
+    }
+   ],
+   "objective": "Compare one supplier invoice with its purchase order and recommend payment, rejection or another next step.",
+   "outputs": [
+    {
+     "description": "Recommend payment, rejection or that the invoice is held. Payment itself is released by the controller.",
+     "name": "Recommendation",
+     "section_ids": [
+      "D1-S002",
+      "D1-S004",
+      "D1-S005"
+     ]
+    },
+    {
+     "description": "The invoice sent back with a list of missing details.",
+     "name": "Return to clerk",
+     "section_ids": [
+      "D1-S003"
+     ]
+    },
+    {
+     "description": "The buyer is told when rejection is recommended for a difference of more than 10 percent.",
+     "name": "Notice to buyer",
+     "section_ids": [
+      "D1-S004"
+     ]
+    },
+    {
+     "description": "Polite notice of a disputed invoice with the invoice number and reason.",
+     "name": "Message to supplier",
+     "section_ids": [
+      "D1-S006",
+      "D2-S002",
+      "D2-S003"
+     ]
+    }
+   ],
+   "previous_sha256": null,
+   "questions": [
+    {
+     "blocking": true,
+     "id": "Q1",
+     "kind": "contradiction",
+     "question": "The procedure says a supplier must be told about a disputed invoice within 5 working days of the receipt date; the finance memo says 10 working days and applies this to all suppliers and amounts. Telling within 5 days would meet both, but a notice sent on days 6 to 10 is late under one and on time under the other. You need to say which limit applies.",
+     "requirement_ids": [
+      "R11",
+      "R12"
+     ],
+     "why": "These rules disagree, and only the owner can decide."
+    },
+    {
+     "blocking": true,
+     "id": "Q2",
+     "kind": "missing",
+     "question": "What should be recommended when the invoice is more than 2 percent and up to 10 percent above the purchase order total?",
+     "requirement_ids": [
+      "R6",
+      "R7"
+     ],
+     "why": "No outcome is stated for this range."
+    },
+    {
+     "blocking": true,
+     "id": "Q3",
+     "kind": "missing",
+     "question": "Which deadline applies for telling a supplier about a disputed invoice: 5 or 10 working days from the receipt date?",
+     "requirement_ids": [
+      "R11",
+      "R12"
+     ],
+     "why": "The procedure and the memo give different limits."
+    },
+    {
+     "blocking": true,
+     "id": "Q4",
+     "kind": "missing",
+     "question": "Which outcomes make an invoice 'disputed': rejection, a held suspected duplicate, return for missing details, or others?",
+     "requirement_ids": [
+      "R3",
+      "R7",
+      "R9",
+      "R11",
+      "R12"
+     ],
+     "why": "This decides when the supplier must be told, and the term is not defined."
+    },
+    {
+     "blocking": false,
+     "id": "Q5",
+     "kind": "missing",
+     "question": "Who tells the supplier and the buyer, by what means, and does the message wait for the controller or anyone else to agree?",
+     "requirement_ids": [
+      "R2",
+      "R7",
+      "R13"
+     ],
+     "why": "The documents do not say who sends these messages or how."
+    },
+    {
+     "blocking": false,
+     "id": "Q6",
+     "kind": "missing",
+     "question": "Who receives the recommendation, and what should happen after a rejection or hold recommendation?",
+     "requirement_ids": [
+      "R1",
+      "R2",
+      "R9"
+     ],
+     "why": "Only the controller's release of payment is described."
+    },
+    {
+     "blocking": false,
+     "id": "Q7",
+     "kind": "missing",
+     "question": "If an invoice has missing details and may also be a duplicate, which check comes first? What if the supplier name or invoice number needed for the duplicate check is missing?",
+     "requirement_ids": [
+      "R3",
+      "R9"
+     ],
+     "why": "No order of checks is stated, and the outcome (return or hold) could differ."
+    },
+    {
+     "blocking": false,
+     "id": "Q8",
+     "kind": "missing",
+     "question": "Does 'receipt date' mean the date the invoice was received, and which days count as working days?",
+     "requirement_ids": [
+      "R11",
+      "R12"
+     ],
+     "why": "The supplier deadline depends on both."
+    },
+    {
+     "blocking": false,
+     "id": "Q9",
+     "kind": "missing",
+     "question": "Should totals be compared with or without tax and other charges, how are different currencies handled, and is the percentage rounded?",
+     "requirement_ids": [
+      "R5",
+      "R6",
+      "R7"
+     ],
+     "why": "These can change which threshold an invoice falls under, and none is covered."
+    }
+   ],
+   "requirements": [
+    {
+     "applicability": "Every supplier invoice.",
+     "id": "R1",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Accounts payable compares every supplier invoice with its purchase order and\nrecommends what happens next.",
+       "section_id": "D1-S002"
+      }
+     ],
+     "statement": "Accounts payable compares every supplier invoice with its purchase order and recommends what happens next."
+    },
+    {
+     "applicability": "All invoices.",
+     "id": "R2",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "This procedure recommends only; payment is released by the\ncontroller.",
+       "section_id": "D1-S002"
+      }
+     ],
+     "statement": "The procedure recommends only; payment is released by the controller."
+    },
+    {
+     "applicability": "When a required detail is missing.",
+     "id": "R3",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Supplier name, invoice number, purchase order number, invoice total, purchase\norder total, invoice date and receipt date. If any of them is missing, the invoice\ngoes back to the clerk with a list of what is missing.",
+       "section_id": "D1-S003"
+      }
+     ],
+     "statement": "If any of supplier name, invoice number, purchase order number, invoice total, purchase order total, invoice date or receipt date is missing, the invoice goes back to the clerk with a list of what is missing."
+    },
+    {
+     "applicability": "Invoices with no purchase order number.",
+     "id": "R4",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "An invoice without a purchase order number is never recommended for payment.",
+       "section_id": "D1-S003"
+      }
+     ],
+     "statement": "An invoice without a purchase order number is never recommended for payment."
+    },
+    {
+     "applicability": "When comparing totals.",
+     "id": "R5",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "The difference is the invoice total minus the purchase order total, as a\npercentage of the purchase order total.",
+       "section_id": "D1-S004"
+      }
+     ],
+     "statement": "The difference is the invoice total minus the purchase order total, as a percentage of the purchase order total."
+    },
+    {
+     "applicability": "Difference of 2 percent or less.",
+     "id": "R6",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "If the difference is 2 percent or less, recommend payment.",
+       "section_id": "D1-S004"
+      }
+     ],
+     "statement": "If the difference is 2 percent or less, recommend payment."
+    },
+    {
+     "applicability": "Difference of more than 10 percent.",
+     "id": "R7",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "If the difference is more than 10 percent, recommend rejection and tell the buyer.",
+       "section_id": "D1-S004"
+      }
+     ],
+     "statement": "If the difference is more than 10 percent, recommend rejection and tell the buyer."
+    },
+    {
+     "applicability": "Invoice total below purchase order total.",
+     "id": "R8",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "If the invoice is lower than the purchase order, recommend payment of the invoice\ntotal.",
+       "section_id": "D1-S004"
+      }
+     ],
+     "statement": "If the invoice is lower than the purchase order, recommend payment of the invoice total."
+    },
+    {
+     "applicability": "Same supplier and invoice number as an earlier invoice.",
+     "id": "R9",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "An invoice with the same supplier and invoice number as an earlier one is a\nsuspected duplicate. Recommend that it is held, whatever its total.",
+       "section_id": "D1-S005"
+      }
+     ],
+     "statement": "An invoice with the same supplier and invoice number as an earlier one is a suspected duplicate; recommend that it is held, whatever its total."
+    },
+    {
+     "applicability": "Duplicate check.",
+     "id": "R10",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "The clerk says\nwhether an earlier one exists.",
+       "section_id": "D1-S005"
+      }
+     ],
+     "statement": "The clerk says whether an earlier invoice exists."
+    },
+    {
+     "applicability": "Disputed invoices (procedure FIN-INV-07).",
+     "id": "R11",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "A supplier must be told about a disputed invoice within 5 working days of the\nreceipt date.",
+       "section_id": "D1-S006"
+      }
+     ],
+     "statement": "A supplier must be told about a disputed invoice within 5 working days of the receipt date."
+    },
+    {
+     "applicability": "Disputed invoices, all suppliers and amounts (memo FIN-M-22).",
+     "id": "R12",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Suppliers are told about a disputed invoice within 10 working days of the receipt\ndate. This applies to all suppliers and all amounts.",
+       "section_id": "D2-S002"
+      }
+     ],
+     "statement": "Suppliers are told about a disputed invoice within 10 working days of the receipt date, for all suppliers and all amounts."
+    },
+    {
+     "applicability": "Messages to suppliers about disputes.",
+     "id": "R13",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Messages to suppliers are polite, name the invoice number and give the reason for\nthe dispute.",
+       "section_id": "D2-S003"
+      }
+     ],
+     "statement": "Messages to suppliers are polite, name the invoice number and give the reason for the dispute."
+    }
+   ],
+   "revision": 1,
+   "source_fingerprint": "2931088850427f52c124728e9e1d2673630c407f306dda4c62dd3c50771b117a",
+   "steps": [
+    {
+     "description": "Take the invoice and purchase order figures typed in by the clerk who received the invoice.",
+     "kind": "task",
+     "section_ids": [
+      "D1-S002"
+     ]
+    },
+    {
+     "description": "Check that supplier name, invoice number, purchase order number, invoice total, purchase order total, invoice date and receipt date are all present.",
+     "kind": "decision",
+     "section_ids": [
+      "D1-S003"
+     ]
+    },
+    {
+     "description": "If any required detail is missing, send the invoice back to the clerk with a list of what is missing. An invoice without a purchase order number is never recommended for payment.",
+     "kind": "exception",
+     "section_ids": [
+      "D1-S003"
+     ]
+    },
+    {
+     "description": "Ask the clerk whether an earlier invoice exists with the same supplier and invoice number.",
+     "kind": "decision",
+     "section_ids": [
+      "D1-S005"
+     ]
+    },
+    {
+     "description": "If an earlier one exists, treat the invoice as a suspected duplicate and recommend that it is held, whatever its total.",
+     "kind": "exception",
+     "section_ids": [
+      "D1-S005"
+     ]
+    },
+    {
+     "description": "Calculate the difference: invoice total minus purchase order total, as a percentage of the purchase order total.",
+     "kind": "task",
+     "section_ids": [
+      "D1-S004"
+     ]
+    },
+    {
+     "description": "Recommend payment if the difference is 2 percent or less, including when the invoice is lower than the purchase order (pay the invoice total). Recommend rejection if the difference is more than 10 percent. No outcome is stated for more than 2 and up to 10 percent.",
+     "kind": "decision",
+     "section_ids": [
+      "D1-S004"
+     ]
+    },
+    {
+     "description": "When recommending rejection for a difference of more than 10 percent, tell the buyer.",
+     "kind": "task",
+     "section_ids": [
+      "D1-S004"
+     ]
+    },
+    {
+     "description": "For a disputed invoice, tell the supplier politely, naming the invoice number and giving the reason. The deadline differs between the documents (5 or 10 working days from the receipt date).",
+     "kind": "task",
+     "section_ids": [
+      "D1-S006",
+      "D2-S002",
+      "D2-S003"
+     ]
+    }
+   ],
+   "summary": "Under Quillfeather Books procedure FIN-INV-07, accounts payable compares each supplier invoice with its purchase order and recommends what happens next. It only recommends; the controller releases payment. The documents cover missing details, suspected duplicates, total differences and telling suppliers about disputes. Two main gaps need your answer: no outcome is given for an invoice more than 2 percent and up to 10 percent above the purchase order, and the two documents give different deadlines for telling a supplier about a dispute (5 and 10 working days).",
+   "withdrawn_needs": [],
+   "withdrawn_requirements": []
+  },
+  "confirmation_valid": false,
+  "confirmed_at": null,
+  "created_at": "2026-12-29T06:30:44.048877Z",
+  "id": "498d29b3-eccd-42e6-83d0-57d6b352a9c8",
+  "notes": [
+   {
+    "code": "section_not_cited",
+    "message": "nothing in the brief refers to this section",
+    "subject": "D1-S001"
+   },
+   {
+    "code": "section_not_cited",
+    "message": "nothing in the brief refers to this section",
+    "subject": "D2-S001"
+   },
+   {
+    "code": "number_not_in_source",
+    "message": "not in its sources: 07",
+    "subject": "R11"
+   },
+   {
+    "code": "number_not_in_source",
+    "message": "not in its sources: 22",
+    "subject": "R12"
+   },
+   {
+    "code": "question_left_open",
+    "message": "The procedure says a supplier must be told about a disputed invoice within 5 working days of the receipt date; the finance memo says 10 working days and applies this to all suppliers and amounts. Telling within 5 days would meet both, but a notice sent on days 6 to 10 is late under one and on time under the other. You need to say which limit applies.",
+    "subject": "Q1"
+   },
+   {
+    "code": "question_left_open",
+    "message": "What should be recommended when the invoice is more than 2 percent and up to 10 percent above the purchase order total?",
+    "subject": "Q2"
+   },
+   {
+    "code": "question_left_open",
+    "message": "Which deadline applies for telling a supplier about a disputed invoice: 5 or 10 working days from the receipt date?",
+    "subject": "Q3"
+   },
+   {
+    "code": "question_left_open",
+    "message": "Which outcomes make an invoice 'disputed': rejection, a held suspected duplicate, return for missing details, or others?",
+    "subject": "Q4"
+   },
+   {
+    "code": "question_left_open",
+    "message": "Who tells the supplier and the buyer, by what means, and does the message wait for the controller or anyone else to agree?",
+    "subject": "Q5"
+   },
+   {
+    "code": "question_left_open",
+    "message": "Who receives the recommendation, and what should happen after a rejection or hold recommendation?",
+    "subject": "Q6"
+   },
+   {
+    "code": "question_left_open",
+    "message": "If an invoice has missing details and may also be a duplicate, which check comes first? What if the supplier name or invoice number needed for the duplicate check is missing?",
+    "subject": "Q7"
+   },
+   {
+    "code": "question_left_open",
+    "message": "Does 'receipt date' mean the date the invoice was received, and which days count as working days?",
+    "subject": "Q8"
+   },
+   {
+    "code": "question_left_open",
+    "message": "Should totals be compared with or without tax and other charges, how are different currencies handled, and is the percentage rounded?",
+    "subject": "Q9"
+   }
+  ],
+  "number": 1,
+  "project_id": "0e2d6b03-7477-4b69-ab53-3b9d9ab3190f",
+  "revision": 1,
+  "sha256": "194dc84b095414ff8edf1486583a239579821a8b9b98c4a89d87e1fd10bb8680",
+  "state": "current"
+ },
+ "events": [
+  {
+   "at": "2026-12-29T06:30:11.806176Z",
+   "call": null,
+   "details": {},
+   "sequence": 1,
+   "type": "queued"
+  },
+  {
+   "at": "2026-12-29T06:30:12.592223Z",
+   "call": null,
+   "details": {},
+   "sequence": 2,
+   "type": "started"
+  },
+  {
+   "at": "2026-12-29T06:30:12.959473Z",
+   "call": 1,
+   "details": {
+    "assumed_seconds": 300.0,
+    "assumed_tokens": 19789,
+    "instructions_sha256": "53dbba2d6cdb18d85ac215f0ec5cd1ed1e2ad1d9b471f958ae41744851b287bb",
+    "reason": "first"
+   },
+   "sequence": 3,
+   "type": "call_started"
+  },
+  {
+   "at": "2026-12-29T06:30:43.802209Z",
+   "call": 1,
+   "details": {
+    "cost_usd": "0.062874",
+    "input_tokens": 4732,
+    "outcome": "replied",
+    "output_tokens": 5341,
+    "seconds": 30.681627165991813,
+    "stop": "complete"
+   },
+   "sequence": 4,
+   "type": "call_ended"
+  },
+  {
+   "at": "2026-12-29T06:30:44.093885Z",
+   "call": null,
+   "details": {},
+   "sequence": 5,
+   "type": "succeeded"
+  }
+ ],
+ "task": {
+  "acknowledged_question_ids": [],
+  "brief_id": "498d29b3-eccd-42e6-83d0-57d6b352a9c8",
+  "created_at": "2026-12-29T06:30:11.771714Z",
+  "designed_for_brief_id": null,
+  "edited_version_id": null,
+  "ended_at": "2026-12-29T06:30:44.135379Z",
+  "failure_code": null,
+  "id": "ea056ab3-3f27-4d74-b9c7-3352c5a19b01",
+  "kind": "extract_brief",
+  "model": "claude-sonnet-5-6",
+  "project_id": "0e2d6b03-7477-4b69-ab53-3b9d9ab3190f",
+  "source_set_id": "0d8e2388-e1e9-49b9-a80b-e7c61596635e",
+  "status": "succeeded",
+  "usage": {
+   "assumed_tokens": 0,
+   "cost_is_complete": true,
+   "cost_usd": "0.062874",
+   "input_tokens": 4732,
+   "model_calls": 1,
+   "output_tokens": 5341,
+   "unmeasured_calls": 0
+  },
+  "version_id": null
+ },
+ "version": null
+}

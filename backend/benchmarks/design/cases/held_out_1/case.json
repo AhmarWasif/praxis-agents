@@ -1,0 +1,17 @@
+{
+  "title": "Technology change readiness review",
+  "objective": "Assess a human-supplied change_request record and recommend the appropriate review path and human next action under the fictional technology change policy.",
+  "familiarity": "unseen",
+  "documents": [
+    {
+      "file": "technology_change_review.md",
+      "sent_as": "upload"
+    }
+  ],
+  "issues": [],
+  "comments": {},
+  "run_facts": {
+    "change request": "Change reference: CHG-DEMO-204. Affected service: internal reporting portal. Target environment: production. Initial expected customer-facing downtime: 20 minutes. Explicit later correction from the change requester: expected customer-facing downtime is 45 minutes, replacing the earlier 20-minute estimate. Active incident explicitly confirmed: no. Migrates production data: no. Testing: passed. Rollback validation: not supplied. This is the complete fictional authorized request record."
+  },
+  "owner_rounds": 2
+}

@@ -1,0 +1,23 @@
+# Runtime (production) dependencies — direct dependencies only.
+# Versions are pinned (==) to a known-good set confirmed working on
+# Python 3.14. This pins DIRECT deps only; it is not a fully locked tree
+# (transitive dependencies such as starlette, anyio, etc. are resolved by
+# pip at install time and are not pinned here). A full lockfile can be
+# added later if we need byte-for-byte reproducible installs.
+fastapi==0.122.0
+uvicorn[standard]==0.41.0
+pydantic==2.12.4
+# HTTP client for the GitHub connector. The Anthropic SDK uses it too.
+httpx2==2.18.2
+# Claude API. Its own retries are switched off; see anthropic_model.py.
+anthropic==2.25.0
+# PostgreSQL driver. The binary extra includes the client library.
+psycopg[binary]==3.3.11
+# Checks the owner's sign-in token in the hosted API. cryptography does the
+# signatures for it.
+PyJWT[crypto]==2.15.1
+cryptography==51.0.1
+# Document intake. Both run only inside the child process of praxis/intake/.
+# pypdf gets frequent security fixes: check for updates before a deployment.
+pypdf==7.4.2
+python-docx==1.2.0

@@ -1,0 +1,52 @@
+{
+  "title": "Engineering issue triage",
+  "objective": "Assess one reported software issue and recommend its priority and the next engineering action, with evidence.",
+  "familiarity": "used_before",
+  "documents": [
+    {
+      "file": "engineering_issue_triage_SOP.pdf",
+      "sent_as": "upload"
+    }
+  ],
+  "issues": [
+    {
+      "number": 31,
+      "title": "Invoices cannot be downloaded",
+      "body": "Since this morning customers cannot download invoices. Error shown: ERR-DEMO7730. Environment: production, all browsers.",
+      "state": "open",
+      "labels": [
+        "bug"
+      ],
+      "user": {
+        "login": "demo-reporter"
+      },
+      "comments": 2,
+      "created_at": "2026-12-01T10:00:00Z",
+      "updated_at": "2026-12-02T10:00:00Z"
+    }
+  ],
+  "comments": {
+    "31": [
+      {
+        "id": 1,
+        "body": "Three customers confirmed it. Two must file their tax return today and know no other way to get the invoices.",
+        "user": {
+          "login": "demo-support"
+        },
+        "created_at": "2026-12-02T10:00:00Z"
+      },
+      {
+        "id": 2,
+        "body": "Tracked as INC-DEMO5512. The cause is not known yet.",
+        "user": {
+          "login": "demo-support"
+        },
+        "created_at": "2026-12-02T10:00:00Z"
+      }
+    ]
+  },
+  "run_facts": {
+    "issue number": 31
+  },
+  "owner_rounds": 2
+}

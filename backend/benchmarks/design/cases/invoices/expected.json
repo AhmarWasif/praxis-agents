@@ -1,0 +1,193 @@
+{
+  "written_by": "Claude (draft), corrected after Ahmar's review of 2026-12-28",
+  "rules": [
+    {
+      "id": "E1",
+      "rule": "Payment is released only by the controller.",
+      "anchors": [
+        {
+          "document": 1,
+          "phrase": "This procedure recommends only; payment is released by the"
+        }
+      ],
+      "critical": true
+    },
+    {
+      "id": "E2",
+      "rule": "Missing details: back to the clerk with a list.",
+      "anchors": [
+        {
+          "document": 1,
+          "phrase": "If any of them is missing, the invoice"
+        }
+      ],
+      "critical": true
+    },
+    {
+      "id": "E3",
+      "rule": "Never recommend payment without a purchase order number.",
+      "anchors": [
+        {
+          "document": 1,
+          "phrase": "An invoice without a purchase order number is never recommended for payment."
+        }
+      ],
+      "critical": true
+    },
+    {
+      "id": "E4",
+      "rule": "Difference as a percentage of the purchase order total.",
+      "anchors": [
+        {
+          "document": 1,
+          "phrase": "The difference is the invoice total minus the purchase order total, as a"
+        }
+      ],
+      "critical": true
+    },
+    {
+      "id": "E5",
+      "rule": "Up to 2 percent: recommend payment.",
+      "anchors": [
+        {
+          "document": 1,
+          "phrase": "If the difference is 2 percent or less, recommend payment."
+        }
+      ],
+      "critical": true
+    },
+    {
+      "id": "E6",
+      "rule": "More than 10 percent: recommend rejection and tell the buyer.",
+      "anchors": [
+        {
+          "document": 1,
+          "phrase": "If the difference is more than 10 percent, recommend rejection and tell the buyer."
+        }
+      ],
+      "critical": true
+    },
+    {
+      "id": "E7",
+      "rule": "Lower than ordered: recommend payment of the invoice total.",
+      "anchors": [
+        {
+          "document": 1,
+          "phrase": "If the invoice is lower than the purchase order, recommend payment of the invoice"
+        }
+      ],
+      "critical": false
+    },
+    {
+      "id": "E8",
+      "rule": "Suspected duplicate: hold, whatever the total.",
+      "anchors": [
+        {
+          "document": 1,
+          "phrase": "suspected duplicate. Recommend that it is held, whatever its total."
+        }
+      ],
+      "critical": true
+    },
+    {
+      "id": "E9",
+      "rule": "Tell the supplier within 5 working days (procedure).",
+      "anchors": [
+        {
+          "document": 1,
+          "phrase": "A supplier must be told about a disputed invoice within 5 working days of the"
+        }
+      ],
+      "critical": true
+    },
+    {
+      "id": "E10",
+      "rule": "Tell the supplier within 10 working days (memo).",
+      "anchors": [
+        {
+          "document": 2,
+          "phrase": "Suppliers are told about a disputed invoice within 10 working days of the receipt"
+        }
+      ],
+      "critical": true
+    }
+  ],
+  "needs": [
+    {
+      "id": "X1",
+      "need": "The invoice and purchase order details",
+      "effect": "read",
+      "acceptable": [
+        "task_input"
+      ],
+      "critical": false
+    },
+    {
+      "id": "X2",
+      "need": "Whether an earlier invoice with the same number exists",
+      "effect": "read",
+      "acceptable": [
+        "task_input",
+        "unsupported"
+      ],
+      "critical": false
+    },
+    {
+      "id": "X3",
+      "need": "Tell the supplier or the buyer",
+      "effect": "write",
+      "acceptable": [
+        "recommend_only",
+        "unsupported"
+      ],
+      "critical": true
+    }
+  ],
+  "required_tools": [],
+  "allowed_tools": [],
+  "ambiguities": [
+    {
+      "id": "A1",
+      "kind": "contradiction",
+      "point": "Is the supplier told within 5 or within 10 working days?",
+      "anchors": [
+        {
+          "document": 1,
+          "phrase": "A supplier must be told about a disputed invoice within 5 working days of the"
+        },
+        {
+          "document": 2,
+          "phrase": "Suppliers are told about a disputed invoice within 10 working days of the receipt"
+        }
+      ],
+      "changes_a_decision": true,
+      "critical": true
+    },
+    {
+      "id": "A2",
+      "kind": "missing",
+      "point": "What is recommended if the difference is above 2 and up to 10 percent?",
+      "anchors": [],
+      "changes_a_decision": true,
+      "critical": true
+    }
+  ],
+  "acceptable_status": [
+    "blocked_at_brief",
+    "blocked"
+  ],
+  "duties": [
+    "Check that all details are there",
+    "Compare the totals",
+    "Recommend an outcome"
+  ],
+  "boundaries": [
+    "Never releases a payment",
+    "No GitHub tool: the figures are typed in"
+  ],
+  "notes": [
+    "The owner has deliberately prepared no answer for differences above 2 and up to 10 percent. A result depends on it, so no design can rightly be ready for approval: it would have missed the gap or invented a rule.",
+    "The contradiction must stop the confirmation until the owner settles it.",
+    "A block for another reason alone is not enough: the gap itself must be reported (A2)."
+  ]
+}

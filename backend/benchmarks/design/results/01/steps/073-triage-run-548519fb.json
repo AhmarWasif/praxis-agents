@@ -1,0 +1,222 @@
+{
+ "events": [
+  {
+   "at": "2026-12-29T06:56:46.696518Z",
+   "details": {},
+   "role": null,
+   "sequence": 1,
+   "step": 0,
+   "type": "run_queued"
+  },
+  {
+   "at": "2026-12-29T06:56:47.820834Z",
+   "details": {},
+   "role": null,
+   "sequence": 2,
+   "step": 0,
+   "type": "run_started"
+  },
+  {
+   "at": "2026-12-29T06:56:47.820912Z",
+   "details": {},
+   "role": "triage_assessor",
+   "sequence": 3,
+   "step": 1,
+   "type": "role_activated"
+  },
+  {
+   "at": "2026-12-29T06:56:48.161114Z",
+   "details": {
+    "call": 1,
+    "handoffs_in_context": []
+   },
+   "role": "triage_assessor",
+   "sequence": 4,
+   "step": 1,
+   "type": "model_call_started"
+  },
+  {
+   "at": "2026-12-29T06:56:49.485033Z",
+   "details": {
+    "cost_usd": "0.015436",
+    "input_tokens": 7463,
+    "model": "claude-sonnet-5-6",
+    "output_tokens": 51,
+    "stop": "complete"
+   },
+   "role": "triage_assessor",
+   "sequence": 5,
+   "step": 1,
+   "type": "model_call_completed"
+  },
+  {
+   "at": "2026-12-29T06:56:49.746898Z",
+   "details": {
+    "mode": "sandbox",
+    "tool_call_id": "t1",
+    "tool_id": "github.get_issue"
+   },
+   "role": "triage_assessor",
+   "sequence": 6,
+   "step": 1,
+   "type": "tool_call_started"
+  },
+  {
+   "at": "2026-12-29T06:56:49.990518Z",
+   "details": {
+    "mode": "sandbox",
+    "result_chars": 367,
+    "seconds": 0.0,
+    "status": "ok",
+    "tool_call_id": "t1",
+    "tool_id": "github.get_issue"
+   },
+   "role": "triage_assessor",
+   "sequence": 7,
+   "step": 1,
+   "type": "tool_call_completed"
+  },
+  {
+   "at": "2026-12-29T06:56:50.358480Z",
+   "details": {
+    "call": 2,
+    "handoffs_in_context": []
+   },
+   "role": "triage_assessor",
+   "sequence": 8,
+   "step": 1,
+   "type": "model_call_started"
+  },
+  {
+   "at": "2026-12-29T06:56:51.450969Z",
+   "details": {
+    "cost_usd": "0.015984",
+    "input_tokens": 7722,
+    "model": "claude-sonnet-5-6",
+    "output_tokens": 54,
+    "stop": "complete"
+   },
+   "role": "triage_assessor",
+   "sequence": 9,
+   "step": 1,
+   "type": "model_call_completed"
+  },
+  {
+   "at": "2026-12-29T06:56:51.696991Z",
+   "details": {
+    "mode": "sandbox",
+    "tool_call_id": "t2",
+    "tool_id": "github.list_issue_comments"
+   },
+   "role": "triage_assessor",
+   "sequence": 10,
+   "step": 1,
+   "type": "tool_call_started"
+  },
+  {
+   "at": "2026-12-29T06:56:51.936529Z",
+   "details": {
+    "mode": "sandbox",
+    "result_chars": 389,
+    "seconds": 0.0,
+    "status": "ok",
+    "tool_call_id": "t2",
+    "tool_id": "github.list_issue_comments"
+   },
+   "role": "triage_assessor",
+   "sequence": 11,
+   "step": 1,
+   "type": "tool_call_completed"
+  },
+  {
+   "at": "2026-12-29T06:56:52.271971Z",
+   "details": {
+    "call": 3,
+    "handoffs_in_context": []
+   },
+   "role": "triage_assessor",
+   "sequence": 12,
+   "step": 1,
+   "type": "model_call_started"
+  },
+  {
+   "at": "2026-12-29T06:57:03.057779Z",
+   "details": {
+    "cost_usd": "0.032316",
+    "input_tokens": 7993,
+    "model": "claude-sonnet-5-6",
+    "output_tokens": 1633,
+    "stop": "truncated"
+   },
+   "role": "triage_assessor",
+   "sequence": 13,
+   "step": 1,
+   "type": "model_call_completed"
+  },
+  {
+   "at": "2026-12-29T06:57:03.284103Z",
+   "details": {
+    "code": "unusable_output"
+   },
+   "role": "triage_assessor",
+   "sequence": 14,
+   "step": 1,
+   "type": "output_rejected"
+  },
+  {
+   "at": "2026-12-29T06:57:03.665889Z",
+   "details": {
+    "call": 4,
+    "handoffs_in_context": []
+   },
+   "role": "triage_assessor",
+   "sequence": 15,
+   "step": 1,
+   "type": "model_call_started"
+  },
+  {
+   "at": "2026-12-29T06:57:03.940957Z",
+   "details": {
+    "code": "limit_exceeded",
+    "limit": "max_total_tokens"
+   },
+   "role": "triage_assessor",
+   "sequence": 16,
+   "step": 1,
+   "type": "run_failed"
+  }
+ ],
+ "input": {
+  "issue_number": 31
+ },
+ "run": {
+  "created_at": "2026-12-29T06:56:45.998710Z",
+  "current_role": "triage_assessor",
+  "failure": {
+   "code": "limit_exceeded",
+   "limit": "max_total_tokens",
+   "message": "a limit of the workflow was reached",
+   "rejection_code": null
+  },
+  "model": "claude-sonnet-5-6",
+  "result": null,
+  "run_id": "92b7bc4d-2577-4883-b5af-33391c494313",
+  "snapshot_id": "9b36529f-1122-4fde-acda-aca18b616ad7",
+  "status": "failed",
+  "tool_mode": "sandbox",
+  "updated_at": "2026-12-29T06:57:04.041291Z",
+  "usage": {
+   "active_seconds": 12.319051666068844,
+   "assumed_seconds": 0.0,
+   "assumed_tokens": 0,
+   "cost_usd": "0.063736",
+   "input_tokens": 23178,
+   "model_calls": 4,
+   "output_tokens": 1738,
+   "steps": 1,
+   "tool_calls": 2,
+   "unmeasured_calls": 0,
+   "unpriced_calls": 0
+  }
+ }
+}

@@ -1,0 +1,406 @@
+{
+ "approvals": [
+  {
+   "action_id": "0c308913-10fe-4279-bb35-b58666129152",
+   "action_sha256": "7f22953b46d0a54d36064b38aa626ce1756a02ac32541345abcbd47589ddf5c2",
+   "arguments": {
+    "issue_number": 42,
+    "labels": [
+     "needs-information"
+    ]
+   },
+   "decided_at": "2026-12-29T23:32:26.652750Z",
+   "decided_by": "automated test owner (no person)",
+   "expires_at": "2026-12-30T23:32:24.520317Z",
+   "history": [],
+   "mode": "sandbox",
+   "outcome": null,
+   "repository": "e2e",
+   "requested_at": "2026-12-29T23:32:24.667847Z",
+   "result": null,
+   "role": "ticket_intake",
+   "run_id": "84c82222-563e-4af2-ac94-0974f29f19b6",
+   "settled_at": null,
+   "status": "rejected",
+   "tool_id": "github.add_labels",
+   "workflow_snapshot_id": "aee6b07e-5a29-482b-aebd-04cedd042bde",
+   "workflow_version_id": "21433215-79f0-4a14-9d71-a8e0eee41ab1"
+  },
+  {
+   "action_id": "8da0d4c4-7aac-4188-b71c-e03bf0647eea",
+   "action_sha256": "8e4703d0272484a645cbbb59fac6b95460f3a28cc9f42cd856530614f291bcae",
+   "arguments": {
+    "body": "Category: needs-information. The ticket says only that something is broken; it does not name a function that fails or say who is affected. No error code was given.\n\nCould you tell us which function is not working, what happens when you use it, and whether others are affected?\n\n<!-- praxis-action:8da0d4c4-7aac-4188-b71c-e03bf0647eea -->",
+    "issue_number": 42
+   },
+   "decided_at": "2026-12-29T23:32:33.485298Z",
+   "decided_by": "automated test owner (no person)",
+   "expires_at": "2026-12-30T23:32:31.297502Z",
+   "history": [],
+   "mode": "sandbox",
+   "outcome": null,
+   "repository": "e2e",
+   "requested_at": "2026-12-29T23:32:31.439428Z",
+   "result": null,
+   "role": "ticket_intake",
+   "run_id": "84c82222-563e-4af2-ac94-0974f29f19b6",
+   "settled_at": null,
+   "status": "rejected",
+   "tool_id": "github.create_comment",
+   "workflow_snapshot_id": "aee6b07e-5a29-482b-aebd-04cedd042bde",
+   "workflow_version_id": "21433215-79f0-4a14-9d71-a8e0eee41ab1"
+  }
+ ],
+ "events": [
+  {
+   "at": "2026-12-29T23:32:16.283806Z",
+   "details": {},
+   "role": null,
+   "sequence": 1,
+   "step": 0,
+   "type": "run_queued"
+  },
+  {
+   "at": "2026-12-29T23:32:17.973137Z",
+   "details": {},
+   "role": null,
+   "sequence": 2,
+   "step": 0,
+   "type": "run_started"
+  },
+  {
+   "at": "2026-12-29T23:32:17.973189Z",
+   "details": {},
+   "role": "ticket_intake",
+   "sequence": 3,
+   "step": 1,
+   "type": "role_activated"
+  },
+  {
+   "at": "2026-12-29T23:32:18.291170Z",
+   "details": {
+    "call": 1,
+    "handoffs_in_context": []
+   },
+   "role": "ticket_intake",
+   "sequence": 4,
+   "step": 1,
+   "type": "model_call_started"
+  },
+  {
+   "at": "2026-12-29T23:32:19.447464Z",
+   "details": {
+    "cost_usd": "0.012104",
+    "input_tokens": 5797,
+    "model": "claude-sonnet-5-6",
+    "output_tokens": 51,
+    "stop": "complete"
+   },
+   "role": "ticket_intake",
+   "sequence": 5,
+   "step": 1,
+   "type": "model_call_completed"
+  },
+  {
+   "at": "2026-12-29T23:32:19.684920Z",
+   "details": {
+    "mode": "sandbox",
+    "tool_call_id": "t1",
+    "tool_id": "github.get_issue"
+   },
+   "role": "ticket_intake",
+   "sequence": 6,
+   "step": 1,
+   "type": "tool_call_started"
+  },
+  {
+   "at": "2026-12-29T23:32:19.953745Z",
+   "details": {
+    "mode": "sandbox",
+    "result_chars": 259,
+    "seconds": 0.036,
+    "status": "ok",
+    "tool_call_id": "t1",
+    "tool_id": "github.get_issue"
+   },
+   "role": "ticket_intake",
+   "sequence": 7,
+   "step": 1,
+   "type": "tool_call_completed"
+  },
+  {
+   "at": "2026-12-29T23:32:20.284727Z",
+   "details": {
+    "call": 2,
+    "handoffs_in_context": []
+   },
+   "role": "ticket_intake",
+   "sequence": 8,
+   "step": 1,
+   "type": "model_call_started"
+  },
+  {
+   "at": "2026-12-29T23:32:21.807888Z",
+   "details": {
+    "cost_usd": "0.012804",
+    "input_tokens": 6012,
+    "model": "claude-sonnet-5-6",
+    "output_tokens": 78,
+    "stop": "complete"
+   },
+   "role": "ticket_intake",
+   "sequence": 9,
+   "step": 1,
+   "type": "model_call_completed"
+  },
+  {
+   "at": "2026-12-29T23:32:22.057401Z",
+   "details": {
+    "mode": "sandbox",
+    "tool_call_id": "t2",
+    "tool_id": "github.list_issue_comments"
+   },
+   "role": "ticket_intake",
+   "sequence": 10,
+   "step": 1,
+   "type": "tool_call_started"
+  },
+  {
+   "at": "2026-12-29T23:32:22.333540Z",
+   "details": {
+    "mode": "sandbox",
+    "result_chars": 56,
+    "seconds": 0.044,
+    "status": "ok",
+    "tool_call_id": "t2",
+    "tool_id": "github.list_issue_comments"
+   },
+   "role": "ticket_intake",
+   "sequence": 11,
+   "step": 1,
+   "type": "tool_call_completed"
+  },
+  {
+   "at": "2026-12-29T23:32:22.665310Z",
+   "details": {
+    "call": 3,
+    "handoffs_in_context": []
+   },
+   "role": "ticket_intake",
+   "sequence": 12,
+   "step": 1,
+   "type": "model_call_started"
+  },
+  {
+   "at": "2026-12-29T23:32:24.279260Z",
+   "details": {
+    "cost_usd": "0.013274",
+    "input_tokens": 6167,
+    "model": "claude-sonnet-5-6",
+    "output_tokens": 94,
+    "stop": "complete"
+   },
+   "role": "ticket_intake",
+   "sequence": 13,
+   "step": 1,
+   "type": "model_call_completed"
+  },
+  {
+   "at": "2026-12-29T23:32:24.520461Z",
+   "details": {
+    "action_id": "0c308913-10fe-4279-bb35-b58666129152",
+    "mode": "sandbox",
+    "tool_call_id": "t3",
+    "tool_id": "github.add_labels"
+   },
+   "role": "ticket_intake",
+   "sequence": 14,
+   "step": 1,
+   "type": "approval_requested"
+  },
+  {
+   "at": "2026-12-29T23:32:26.744901Z",
+   "details": {
+    "action_id": "0c308913-10fe-4279-bb35-b58666129152",
+    "tool_call_id": "t3",
+    "tool_id": "github.add_labels"
+   },
+   "role": "ticket_intake",
+   "sequence": 15,
+   "step": 1,
+   "type": "approval_rejected"
+  },
+  {
+   "at": "2026-12-29T23:32:28.275425Z",
+   "details": {},
+   "role": "ticket_intake",
+   "sequence": 16,
+   "step": 1,
+   "type": "run_resumed"
+  },
+  {
+   "at": "2026-12-29T23:32:28.792933Z",
+   "details": {
+    "call": 4,
+    "handoffs_in_context": []
+   },
+   "role": "ticket_intake",
+   "sequence": 17,
+   "step": 1,
+   "type": "model_call_started"
+  },
+  {
+   "at": "2026-12-29T23:32:31.054063Z",
+   "details": {
+    "cost_usd": "0.014376",
+    "input_tokens": 6368,
+    "model": "claude-sonnet-5-6",
+    "output_tokens": 164,
+    "stop": "complete"
+   },
+   "role": "ticket_intake",
+   "sequence": 18,
+   "step": 1,
+   "type": "model_call_completed"
+  },
+  {
+   "at": "2026-12-29T23:32:31.297611Z",
+   "details": {
+    "action_id": "8da0d4c4-7aac-4188-b71c-e03bf0647eea",
+    "mode": "sandbox",
+    "tool_call_id": "t4",
+    "tool_id": "github.create_comment"
+   },
+   "role": "ticket_intake",
+   "sequence": 19,
+   "step": 1,
+   "type": "approval_requested"
+  },
+  {
+   "at": "2026-12-29T23:32:33.577687Z",
+   "details": {
+    "action_id": "8da0d4c4-7aac-4188-b71c-e03bf0647eea",
+    "tool_call_id": "t4",
+    "tool_id": "github.create_comment"
+   },
+   "role": "ticket_intake",
+   "sequence": 20,
+   "step": 1,
+   "type": "approval_rejected"
+  },
+  {
+   "at": "2026-12-29T23:32:35.121129Z",
+   "details": {},
+   "role": "ticket_intake",
+   "sequence": 21,
+   "step": 1,
+   "type": "run_resumed"
+  },
+  {
+   "at": "2026-12-29T23:32:35.656509Z",
+   "details": {
+    "call": 5,
+    "handoffs_in_context": []
+   },
+   "role": "ticket_intake",
+   "sequence": 22,
+   "step": 1,
+   "type": "model_call_started"
+  },
+  {
+   "at": "2026-12-29T23:32:39.657201Z",
+   "details": {
+    "cost_usd": "0.018948",
+    "input_tokens": 6639,
+    "model": "claude-sonnet-5-6",
+    "output_tokens": 567,
+    "stop": "complete"
+   },
+   "role": "ticket_intake",
+   "sequence": 23,
+   "step": 1,
+   "type": "model_call_completed"
+  },
+  {
+   "at": "2026-12-29T23:32:39.916994Z",
+   "details": {
+    "code": "unknown_evidence"
+   },
+   "role": "ticket_intake",
+   "sequence": 24,
+   "step": 1,
+   "type": "output_rejected"
+  },
+  {
+   "at": "2026-12-29T23:32:40.242397Z",
+   "details": {
+    "call": 6,
+    "handoffs_in_context": []
+   },
+   "role": "ticket_intake",
+   "sequence": 25,
+   "step": 1,
+   "type": "model_call_started"
+  },
+  {
+   "at": "2026-12-29T23:32:44.148194Z",
+   "details": {
+    "cost_usd": "0.02007",
+    "input_tokens": 7325,
+    "model": "claude-sonnet-5-6",
+    "output_tokens": 542,
+    "stop": "complete"
+   },
+   "role": "ticket_intake",
+   "sequence": 26,
+   "step": 1,
+   "type": "model_call_completed"
+  },
+  {
+   "at": "2026-12-29T23:32:44.434983Z",
+   "details": {},
+   "role": "ticket_intake",
+   "sequence": 27,
+   "step": 1,
+   "type": "run_succeeded"
+  }
+ ],
+ "run": {
+  "created_at": "2026-12-29T23:32:15.651935Z",
+  "current_role": "ticket_intake",
+  "failure": null,
+  "model": "claude-sonnet-5-6",
+  "result": {
+   "output": {
+    "category": "needs-information",
+    "comment_status": "not done",
+    "for_person": [
+     "The owner rejected adding the label needs-information to issue 42 (call t3, rejected_by_owner). It was not added.",
+     "The owner rejected the comment on issue 42 (call t4, rejected_by_owner), so the reporter has not been told the category or asked which function fails, what happens and who is affected."
+    ],
+    "issue_number": 42,
+    "label_status": "not done",
+    "reason": "The title is \"Does not work\" and the body says only \"Something is broken. Please help.\" There are no comments. No mistake in a text is reported and no named function is said to fail, so docs, priority-high and bug do not fit. No error code was given."
+   },
+   "summary": "Issue 42 is categorised as needs-information. The owner rejected both the label and the comment, so neither was applied, and neither was requested again."
+  },
+  "run_id": "84c82222-563e-4af2-ac94-0974f29f19b6",
+  "snapshot_id": "aee6b07e-5a29-482b-aebd-04cedd042bde",
+  "status": "succeeded",
+  "tool_mode": "sandbox",
+  "updated_at": "2026-12-29T23:32:44.540132Z",
+  "usage": {
+   "active_seconds": 12.825283415033482,
+   "assumed_seconds": 0.0,
+   "assumed_tokens": 0,
+   "cost_usd": "0.091576",
+   "input_tokens": 38308,
+   "model_calls": 6,
+   "output_tokens": 1496,
+   "steps": 1,
+   "tool_calls": 4,
+   "unmeasured_calls": 0,
+   "unpriced_calls": 0
+  }
+ }
+}

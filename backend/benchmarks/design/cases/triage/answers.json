@@ -1,0 +1,40 @@
+{
+  "answers": [
+    {
+      "id": "W1",
+      "about": "Delivering the recommendation or escalation",
+      "text": "A person delivers the recommendation or escalation. External delivery is not part of this workflow.",
+      "may_withdraw": true
+    },
+    {
+      "id": "W2",
+      "about": "Defects confirmed as resolved, and closed tickets",
+      "text": "A functional defect that is confirmed as resolved gets Medium, for normal engineering follow-up, if no higher criterion still applies. Credible unauthorized access or data loss stays Critical even after restoration. A closed ticket alone does not establish resolution.",
+      "adds": [
+        {
+          "statement": "A functional defect that the ticket evidence confirms as resolved gets the priority Medium, with normal engineering follow-up, if no higher criterion still applies.",
+          "applicability": "Functional defects whose resolution is confirmed in the ticket evidence."
+        },
+        {
+          "statement": "Credible unauthorized access or data loss stays Critical even after the service or data is restored.",
+          "applicability": "Issues with a credible indication of unauthorized access or data loss."
+        },
+        {
+          "statement": "A closed ticket alone does not establish that the defect is resolved.",
+          "applicability": "Every issue whose state is closed."
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "about": "Issues with sufficient evidence that no priority rule covers",
+      "text": "If the evidence is sufficient but no priority rule covers the case, return Needs information and explicitly refer the undefined policy decision to a human.",
+      "adds": [
+        {
+          "statement": "If the evidence is sufficient but no priority rule covers the case, return Needs information, say that the policy does not cover it, and explicitly refer that policy decision to a human.",
+          "applicability": "Issues with sufficient evidence that no priority rule covers."
+        }
+      ]
+    }
+  ]
+}

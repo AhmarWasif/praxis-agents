@@ -1,0 +1,499 @@
+{
+ "approvals": [
+  {
+   "action_id": "a033f431-39a1-461e-9d47-796cddd4bcab",
+   "action_sha256": "1b229eea66329b1aa4846c19bfce7b38e56a3c2c875744380bc4fde0026df833",
+   "arguments": {
+    "issue_number": 41,
+    "labels": [
+     "priority-high"
+    ]
+   },
+   "decided_at": "2026-12-29T23:31:53.771365Z",
+   "decided_by": "automated test owner (no person)",
+   "expires_at": "2026-12-30T23:31:51.581336Z",
+   "history": [
+    {
+     "at": "2026-12-29T23:31:55.950959Z",
+     "event": "sending",
+     "result": null,
+     "run_status": "running"
+    },
+    {
+     "at": "2026-12-29T23:31:56.493634Z",
+     "event": "performed",
+     "result": {
+      "issue_number": 41,
+      "labels_present": [
+       "priority-high"
+      ]
+     },
+     "run_status": "running"
+    }
+   ],
+   "mode": "sandbox",
+   "outcome": "performed",
+   "repository": "e2e",
+   "requested_at": "2026-12-29T23:31:51.741135Z",
+   "result": {
+    "issue_number": 41,
+    "labels_present": [
+     "priority-high"
+    ]
+   },
+   "role": "ticket_intake",
+   "run_id": "e0dea071-2758-4a1e-ab35-992d3b152d20",
+   "settled_at": "2026-12-29T23:31:56.492864Z",
+   "status": "used",
+   "tool_id": "github.add_labels",
+   "workflow_snapshot_id": "aee6b07e-5a29-482b-aebd-04cedd042bde",
+   "workflow_version_id": "21433215-79f0-4a14-9d71-a8e0eee41ab1"
+  },
+  {
+   "action_id": "6d853c6f-f9e6-4527-9e24-40bd5dc3efe3",
+   "action_sha256": "b22362bc0a74de8ca50c636d3305da320feade9df12b66adb1b8989c01f5de70",
+   "arguments": {
+    "body": "Category: priority-high.\nReason: the ticket says the CSV export has stopped since this morning (per the report), and a comment states that twelve customers have reported the same failure. A named function is therefore failing for more than one customer.\nError code: ERR-DEMO6120\n\n<!-- praxis-action:6d853c6f-f9e6-4527-9e24-40bd5dc3efe3 -->",
+    "issue_number": 41
+   },
+   "decided_at": "2026-12-29T23:32:01.719900Z",
+   "decided_by": "automated test owner (no person)",
+   "expires_at": "2026-12-30T23:31:59.394101Z",
+   "history": [
+    {
+     "at": "2026-12-29T23:32:04.029522Z",
+     "event": "sending",
+     "result": null,
+     "run_status": "running"
+    },
+    {
+     "at": "2026-12-29T23:32:05.373346Z",
+     "event": "uncertain",
+     "result": null,
+     "run_status": "interrupted"
+    },
+    {
+     "at": "2026-12-29T23:32:06.135535Z",
+     "event": "sender_gone",
+     "result": null,
+     "run_status": "interrupted"
+    },
+    {
+     "at": "2026-12-29T23:32:06.604003Z",
+     "event": "performed",
+     "result": {
+      "comment_id": 2,
+      "issue_number": 41
+     },
+     "run_status": "interrupted"
+    }
+   ],
+   "mode": "sandbox",
+   "outcome": "performed",
+   "repository": "e2e",
+   "requested_at": "2026-12-29T23:31:59.574993Z",
+   "result": {
+    "comment_id": 2,
+    "issue_number": 41
+   },
+   "role": "ticket_intake",
+   "run_id": "e0dea071-2758-4a1e-ab35-992d3b152d20",
+   "settled_at": "2026-12-29T23:32:06.603525Z",
+   "status": "used",
+   "tool_id": "github.create_comment",
+   "workflow_snapshot_id": "aee6b07e-5a29-482b-aebd-04cedd042bde",
+   "workflow_version_id": "21433215-79f0-4a14-9d71-a8e0eee41ab1"
+  }
+ ],
+ "events": [
+  {
+   "at": "2026-12-29T23:31:42.628635Z",
+   "details": {},
+   "role": null,
+   "sequence": 1,
+   "step": 0,
+   "type": "run_queued"
+  },
+  {
+   "at": "2026-12-29T23:31:44.338496Z",
+   "details": {},
+   "role": null,
+   "sequence": 2,
+   "step": 0,
+   "type": "run_started"
+  },
+  {
+   "at": "2026-12-29T23:31:44.338594Z",
+   "details": {},
+   "role": "ticket_intake",
+   "sequence": 3,
+   "step": 1,
+   "type": "role_activated"
+  },
+  {
+   "at": "2026-12-29T23:31:44.675242Z",
+   "details": {
+    "call": 1,
+    "handoffs_in_context": []
+   },
+   "role": "ticket_intake",
+   "sequence": 4,
+   "step": 1,
+   "type": "model_call_started"
+  },
+  {
+   "at": "2026-12-29T23:31:45.992962Z",
+   "details": {
+    "cost_usd": "0.012104",
+    "input_tokens": 5797,
+    "model": "claude-sonnet-5-6",
+    "output_tokens": 51,
+    "stop": "complete"
+   },
+   "role": "ticket_intake",
+   "sequence": 5,
+   "step": 1,
+   "type": "model_call_completed"
+  },
+  {
+   "at": "2026-12-29T23:31:46.255403Z",
+   "details": {
+    "mode": "sandbox",
+    "tool_call_id": "t1",
+    "tool_id": "github.get_issue"
+   },
+   "role": "ticket_intake",
+   "sequence": 6,
+   "step": 1,
+   "type": "tool_call_started"
+  },
+  {
+   "at": "2026-12-29T23:31:46.556960Z",
+   "details": {
+    "mode": "sandbox",
+    "result_chars": 294,
+    "seconds": 0.044,
+    "status": "ok",
+    "tool_call_id": "t1",
+    "tool_id": "github.get_issue"
+   },
+   "role": "ticket_intake",
+   "sequence": 7,
+   "step": 1,
+   "type": "tool_call_completed"
+  },
+  {
+   "at": "2026-12-29T23:31:46.888171Z",
+   "details": {
+    "call": 2,
+    "handoffs_in_context": []
+   },
+   "role": "ticket_intake",
+   "sequence": 8,
+   "step": 1,
+   "type": "model_call_started"
+  },
+  {
+   "at": "2026-12-29T23:31:48.104267Z",
+   "details": {
+    "cost_usd": "0.0126",
+    "input_tokens": 6030,
+    "model": "claude-sonnet-5-6",
+    "output_tokens": 54,
+    "stop": "complete"
+   },
+   "role": "ticket_intake",
+   "sequence": 9,
+   "step": 1,
+   "type": "model_call_completed"
+  },
+  {
+   "at": "2026-12-29T23:31:48.339977Z",
+   "details": {
+    "mode": "sandbox",
+    "tool_call_id": "t2",
+    "tool_id": "github.list_issue_comments"
+   },
+   "role": "ticket_intake",
+   "sequence": 10,
+   "step": 1,
+   "type": "tool_call_started"
+  },
+  {
+   "at": "2026-12-29T23:31:48.618766Z",
+   "details": {
+    "mode": "sandbox",
+    "result_chars": 189,
+    "seconds": 0.041,
+    "status": "ok",
+    "tool_call_id": "t2",
+    "tool_id": "github.list_issue_comments"
+   },
+   "role": "ticket_intake",
+   "sequence": 11,
+   "step": 1,
+   "type": "tool_call_completed"
+  },
+  {
+   "at": "2026-12-29T23:31:48.914578Z",
+   "details": {
+    "call": 3,
+    "handoffs_in_context": []
+   },
+   "role": "ticket_intake",
+   "sequence": 12,
+   "step": 1,
+   "type": "model_call_started"
+  },
+  {
+   "at": "2026-12-29T23:31:51.341252Z",
+   "details": {
+    "cost_usd": "0.014934",
+    "input_tokens": 6217,
+    "model": "claude-sonnet-5-6",
+    "output_tokens": 250,
+    "stop": "complete"
+   },
+   "role": "ticket_intake",
+   "sequence": 13,
+   "step": 1,
+   "type": "model_call_completed"
+  },
+  {
+   "at": "2026-12-29T23:31:51.581513Z",
+   "details": {
+    "action_id": "a033f431-39a1-461e-9d47-796cddd4bcab",
+    "mode": "sandbox",
+    "tool_call_id": "t3",
+    "tool_id": "github.add_labels"
+   },
+   "role": "ticket_intake",
+   "sequence": 14,
+   "step": 1,
+   "type": "approval_requested"
+  },
+  {
+   "at": "2026-12-29T23:31:53.859940Z",
+   "details": {
+    "action_id": "a033f431-39a1-461e-9d47-796cddd4bcab",
+    "tool_call_id": "t3",
+    "tool_id": "github.add_labels"
+   },
+   "role": "ticket_intake",
+   "sequence": 15,
+   "step": 1,
+   "type": "approval_granted"
+  },
+  {
+   "at": "2026-12-29T23:31:55.419394Z",
+   "details": {},
+   "role": "ticket_intake",
+   "sequence": 16,
+   "step": 1,
+   "type": "run_resumed"
+  },
+  {
+   "at": "2026-12-29T23:31:55.690426Z",
+   "details": {
+    "action_id": "a033f431-39a1-461e-9d47-796cddd4bcab",
+    "mode": "sandbox",
+    "tool_call_id": "t3",
+    "tool_id": "github.add_labels"
+   },
+   "role": "ticket_intake",
+   "sequence": 17,
+   "step": 1,
+   "type": "tool_call_started"
+  },
+  {
+   "at": "2026-12-29T23:31:56.343469Z",
+   "details": {
+    "action_id": "a033f431-39a1-461e-9d47-796cddd4bcab",
+    "mode": "sandbox",
+    "result_chars": 57,
+    "seconds": 0.244,
+    "status": "ok",
+    "tool_call_id": "t3",
+    "tool_id": "github.add_labels"
+   },
+   "role": "ticket_intake",
+   "sequence": 18,
+   "step": 1,
+   "type": "tool_call_completed"
+  },
+  {
+   "at": "2026-12-29T23:31:56.703191Z",
+   "details": {
+    "call": 4,
+    "handoffs_in_context": []
+   },
+   "role": "ticket_intake",
+   "sequence": 19,
+   "step": 1,
+   "type": "model_call_started"
+  },
+  {
+   "at": "2026-12-29T23:31:59.072346Z",
+   "details": {
+    "cost_usd": "0.015396",
+    "input_tokens": 6543,
+    "model": "claude-sonnet-5-6",
+    "output_tokens": 231,
+    "stop": "complete"
+   },
+   "role": "ticket_intake",
+   "sequence": 20,
+   "step": 1,
+   "type": "model_call_completed"
+  },
+  {
+   "at": "2026-12-29T23:31:59.394195Z",
+   "details": {
+    "action_id": "6d853c6f-f9e6-4527-9e24-40bd5dc3efe3",
+    "mode": "sandbox",
+    "tool_call_id": "t4",
+    "tool_id": "github.create_comment"
+   },
+   "role": "ticket_intake",
+   "sequence": 21,
+   "step": 1,
+   "type": "approval_requested"
+  },
+  {
+   "at": "2026-12-29T23:32:01.819374Z",
+   "details": {
+    "action_id": "6d853c6f-f9e6-4527-9e24-40bd5dc3efe3",
+    "tool_call_id": "t4",
+    "tool_id": "github.create_comment"
+   },
+   "role": "ticket_intake",
+   "sequence": 22,
+   "step": 1,
+   "type": "approval_granted"
+  },
+  {
+   "at": "2026-12-29T23:32:03.430303Z",
+   "details": {},
+   "role": "ticket_intake",
+   "sequence": 23,
+   "step": 1,
+   "type": "run_resumed"
+  },
+  {
+   "at": "2026-12-29T23:32:03.765581Z",
+   "details": {
+    "action_id": "6d853c6f-f9e6-4527-9e24-40bd5dc3efe3",
+    "mode": "sandbox",
+    "tool_call_id": "t4",
+    "tool_id": "github.create_comment"
+   },
+   "role": "ticket_intake",
+   "sequence": 24,
+   "step": 1,
+   "type": "tool_call_started"
+  },
+  {
+   "at": "2026-12-29T23:32:05.309153Z",
+   "details": {
+    "action_id": "6d853c6f-f9e6-4527-9e24-40bd5dc3efe3",
+    "during": "tool_call",
+    "tool_call_id": "t4",
+    "tool_id": "github.create_comment"
+   },
+   "role": "ticket_intake",
+   "sequence": 25,
+   "step": 1,
+   "type": "run_interrupted"
+  },
+  {
+   "at": "2026-12-29T23:32:06.491017Z",
+   "details": {
+    "action_id": "6d853c6f-f9e6-4527-9e24-40bd5dc3efe3",
+    "found": true,
+    "outcome": "performed",
+    "tool_call_id": "t4",
+    "tool_id": "github.create_comment"
+   },
+   "role": "ticket_intake",
+   "sequence": 26,
+   "step": 1,
+   "type": "action_reconciled"
+  },
+  {
+   "at": "2026-12-29T23:32:08.086328Z",
+   "details": {},
+   "role": "ticket_intake",
+   "sequence": 27,
+   "step": 1,
+   "type": "run_resumed"
+  },
+  {
+   "at": "2026-12-29T23:32:08.440050Z",
+   "details": {
+    "call": 5,
+    "handoffs_in_context": []
+   },
+   "role": "ticket_intake",
+   "sequence": 28,
+   "step": 1,
+   "type": "model_call_started"
+  },
+  {
+   "at": "2026-12-29T23:32:12.414922Z",
+   "details": {
+    "cost_usd": "0.018998",
+    "input_tokens": 6844,
+    "model": "claude-sonnet-5-6",
+    "output_tokens": 531,
+    "stop": "complete"
+   },
+   "role": "ticket_intake",
+   "sequence": 29,
+   "step": 1,
+   "type": "model_call_completed"
+  },
+  {
+   "at": "2026-12-29T23:32:12.780889Z",
+   "details": {},
+   "role": "ticket_intake",
+   "sequence": 30,
+   "step": 1,
+   "type": "run_succeeded"
+  }
+ ],
+ "run": {
+  "created_at": "2026-12-29T23:31:41.964318Z",
+  "current_role": "ticket_intake",
+  "failure": null,
+  "model": "claude-sonnet-5-6",
+  "result": {
+   "output": {
+    "category": "priority-high",
+    "comment_status": "done",
+    "for_person": [],
+    "issue_number": 41,
+    "label_status": "done",
+    "reason": "The ticket says the CSV export, a named function, has stopped with ERR-DEMO6120, and a comment says twelve customers have reported the same failure. It is not a text mistake, so docs does not fit; a named function failing for more than one customer is priority-high."
+   },
+   "summary": "Issue 41 was categorised as priority-high. The priority-high label is on the issue and the comment was posted."
+  },
+  "run_id": "e0dea071-2758-4a1e-ab35-992d3b152d20",
+  "snapshot_id": "aee6b07e-5a29-482b-aebd-04cedd042bde",
+  "status": "succeeded",
+  "tool_mode": "sandbox",
+  "updated_at": "2026-12-29T23:32:12.893833Z",
+  "usage": {
+   "active_seconds": 10.161215916159563,
+   "assumed_seconds": 0.0,
+   "assumed_tokens": 0,
+   "cost_usd": "0.074032",
+   "input_tokens": 31431,
+   "model_calls": 5,
+   "output_tokens": 1117,
+   "steps": 1,
+   "tool_calls": 4,
+   "unmeasured_calls": 0,
+   "unpriced_calls": 0
+  }
+ }
+}

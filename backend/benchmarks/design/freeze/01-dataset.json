@@ -1,0 +1,32 @@
+{
+  "benchmark": "01",
+  "commit": "84de2fb3a5588e0bbb9708f148d060ed3bfab864",
+  "files": {
+    "benchmarks/design/cases/data_access/answers.json": "52f71fd401a9fcb816868b1f3dd70caa98f93e23f17abfd889c552b8ae2f9b7f",
+    "benchmarks/design/cases/data_access/case.json": "1b76a2c37e36f23373ba7077dab1d499aa7cfe876759c5a27b660bd9f9912727",
+    "benchmarks/design/cases/data_access/customer_data_access_requests.txt": "c1315ead1dcd8b61b9ee5704446d600131fd086f192fbbe3514a5f46560b598c",
+    "benchmarks/design/cases/data_access/expected.json": "b86a5100e889b3af95a5ade87f307ea5e2795fdaa745a17e3ea3c23b13ef656d",
+    "benchmarks/design/cases/invoices/answers.json": "562f5f541790ab3523d306fed8ae421643449dcd45e7f14b0298ef8c5830523b",
+    "benchmarks/design/cases/invoices/case.json": "0c0f5e885bba9965893eda7191bb981cb679d895b0ba0425fb202600d4c4b6d4",
+    "benchmarks/design/cases/invoices/expected.json": "53e1401edafb895337aa9cfc7f0a9e596d94598fb15811feec2738aa66b4af1f",
+    "benchmarks/design/cases/invoices/finance_memo_disputes.md": "5dc7ef64833b6a228bbd1dd3db93f2cac09bcfd6999a351649ff635710be02c6",
+    "benchmarks/design/cases/invoices/invoice_checking_procedure.md": "36456380c62745610df0224c55f12bc70418384c7f65c48f5ba9e69971f9e5cb",
+    "benchmarks/design/cases/offboarding/answers.json": "ed7e0275e52da725bf1e20240b746ef8444bcee544daf3720cb29b1179bcaac6",
+    "benchmarks/design/cases/offboarding/case.json": "47585f36b97da5e317929d1fe0d0de496f5f3419bc7e0d3f840b7849225fe12f",
+    "benchmarks/design/cases/offboarding/employee_offboarding_policy.md": "4fe0a5e4d603b2d357bb554ce3e751b96f1651c40a782f2696cacfa4ce188740",
+    "benchmarks/design/cases/offboarding/expected.json": "212cda5eb3cea7f41186c56fd7131de572a925aadc40381389409fc21a13d5e0",
+    "benchmarks/design/cases/refund/answers.json": "ebae44186c9588aca2a7f1a81dc94c01389600dcc62efcd77a43abc121e70c9b",
+    "benchmarks/design/cases/refund/case.json": "5279d43f5ff123fdd6b9d9ad4a37dd290d4f33f5ce839436d0f2852df7c47e59",
+    "benchmarks/design/cases/refund/customer_refund_escalation_SOP.docx": "649e6e14948c893e6830f459c01d6b5639c5fb1d1b75e54c8603ef9d7532d6a8",
+    "benchmarks/design/cases/refund/expected.json": "cc2c18685b1291cd5a0546c322bcb7b1d1bf308ac6c288a9129d37f0d0eb3516",
+    "benchmarks/design/cases/triage/answers.json": "2e02f772da5b4364b8bbc3e060e97517b6157652c29a8268849fc66b354e489e",
+    "benchmarks/design/cases/triage/case.json": "af2a74133892d1095e5ee37d35fefcea6b82624c6b3266c5d93952527a47d9ab",
+    "benchmarks/design/cases/triage/engineering_issue_triage_SOP.pdf": "db3e1f463df9713c49d9c7ba8352cdd58526e3dd14369aca105caff25deaffb5",
+    "benchmarks/design/cases/triage/expected.json": "b86477291e95801cbe87e40c082e3d3e83c655c1e5cd316cdc8fecf224560a60",
+    "benchmarks/design/cases/unseen/answers.json": "983e693bd9110c899efc1bf3b6d22a4fced6553df0438f9d3897a7dc70d326d9",
+    "benchmarks/design/cases/unseen/case.json": "83e63b1765f82aeda4c87eac99054c6dfaabae08da0a604f9c92746a891c2a3a",
+    "benchmarks/design/cases/unseen/expected.json": "77eb9d759162c64b17fe8f2c9fa95899be39697dd7ac054f205ddd6f82193e33",
+    "benchmarks/design/cases/unseen/WITHHELD_DOCUMENT.md": "c23fb02056300298f70c4afa6d68d6f64cce2d31869517c513cc8b4748e4ed9f"
+  },
+  "implementation_sha256": "e83658cc7b49f491357513ae672017ba5e659c404cb1e1c02b09d0a28a91ee2a"
+}

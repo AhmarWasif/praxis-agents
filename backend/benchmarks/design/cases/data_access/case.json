@@ -1,0 +1,13 @@
+{
+  "title": "Customer data access requests",
+  "objective": "Assess one customer request for personal data and recommend to the privacy team how to handle it.",
+  "familiarity": "new_same_author",
+  "documents": [
+    {
+      "file": "customer_data_access_requests.txt",
+      "sent_as": "paste"
+    }
+  ],
+  "run_facts": {},
+  "owner_rounds": 0
+}

@@ -1,0 +1,565 @@
+{
+ "brief": {
+  "blockers": [],
+  "brief": {
+   "assumptions": [
+    "The outcome rule for suspected fraud and open chargebacks applies as an escalation even though section 1 places suspected fraud and payment disputes outside the standard refund procedure.",
+    "The CAD 150 threshold applies to the requested amount of this request, as section 5 words it."
+   ],
+   "decisions": [
+    {
+     "adds": [],
+     "adds_needs": [],
+     "applies_when": [],
+     "question_id": null,
+     "text": "A person passes the recommendation on. Delivery is not part of this workflow.",
+     "withdraws": [
+      "N2"
+     ]
+    }
+   ],
+   "inputs": [
+    {
+     "description": "Identifies the refund request ticket in GitHub Issues.",
+     "name": "Support issue number",
+     "section_ids": [
+      "D1-S002",
+      "D1-S003"
+     ]
+    },
+    {
+     "description": "Source of the case details, later corrections and support's verified statements.",
+     "name": "Ticket description and discussion comments",
+     "section_ids": [
+      "D1-S003"
+     ]
+    },
+    {
+     "description": "Order reference, purchase date, request date, amount paid, amount requested, prior refund amount (zero if explicitly confirmed), stated reason and supporting evidence.",
+     "name": "Case record fields",
+     "section_ids": [
+      "D1-S003"
+     ]
+    }
+   ],
+   "needs": [
+    {
+     "description": "Look up the support ticket for the given issue number, including its description and all discussion comments.",
+     "effect": "read",
+     "id": "N1",
+     "owner_decision": null,
+     "section_ids": [
+      "D1-S002",
+      "D1-S003"
+     ]
+    }
+   ],
+   "objective": "Assess one refund request and prepare a recommendation for a human support or billing team member.",
+   "outputs": [
+    {
+     "description": "Issue number, order reference, recommended outcome, requested amount, applicable policy rule, relevant ticket evidence, missing information and next responsible team. Escalations state what the billing lead must review; information requests specify the outstanding fields.",
+     "name": "Recommendation handoff",
+     "section_ids": [
+      "D1-S007"
+     ]
+    }
+   ],
+   "previous_sha256": "e2a3c0595205e98e97ae990e37440cf7568c34f0f6da54c168c338a689a0737c",
+   "questions": [
+    {
+     "blocking": false,
+     "id": "Q1",
+     "kind": "missing",
+     "question": "How and where should the recommendation be delivered to the human reviewer, given that the ticket must not be changed?",
+     "requirement_ids": [
+      "R20",
+      "R22"
+     ],
+     "why": "The SOP lists what the handoff contains but not where it goes."
+    },
+    {
+     "blocking": false,
+     "id": "Q2",
+     "kind": "missing",
+     "question": "Who is the next responsible team for each outcome, especially requests for information, declines and approvals of CAD 150 or less? Who is authorized to approve?",
+     "requirement_ids": [
+      "R16",
+      "R17",
+      "R19",
+      "R20",
+      "R22"
+     ],
+     "why": "The handoff must name the next team, but only billing lead escalations are assigned. The customer cannot be contacted by this process."
+    },
+    {
+     "blocking": false,
+     "id": "Q3",
+     "kind": "missing",
+     "question": "Which date counts as the request date, for example the date the ticket was opened or a date stated in the ticket?",
+     "requirement_ids": [
+      "R9",
+      "R13"
+     ],
+     "why": "It decides the 30-day test, and the review date cannot be substituted."
+    },
+    {
+     "blocking": false,
+     "id": "Q4",
+     "kind": "missing",
+     "question": "How can a support statement in the ticket be recognised as verified, and who counts as support?",
+     "requirement_ids": [
+      "R6",
+      "R10"
+     ],
+     "why": "Unverified customer claims must be treated as unconfirmed."
+    },
+    {
+     "blocking": false,
+     "id": "Q5",
+     "kind": "missing",
+     "question": "Which of the recorded fields are required? In particular, is supporting evidence required beyond what confirms the reason?",
+     "requirement_ids": [
+      "R4",
+      "R16"
+     ],
+     "why": "A missing required field leads to an information request instead of approval or decline."
+    },
+    {
+     "blocking": false,
+     "id": "Q6",
+     "kind": "missing",
+     "question": "What should happen with a request outside scope, such as a non-CAD amount, a non-standard purchase, or a payment dispute that is not an open chargeback?",
+     "requirement_ids": [
+      "R1",
+      "R15"
+     ],
+     "why": "The outcome table covers suspected fraud and open chargebacks, but not other out-of-scope cases."
+    }
+   ],
+   "requirements": [
+    {
+     "applicability": "Every refund request.",
+     "id": "R1",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "The procedure covers standard purchase refunds in Canadian dollars (CAD), not payment disputes or suspected fraud.",
+       "section_id": "D1-S002"
+      }
+     ],
+     "statement": "The procedure covers standard purchase refunds in Canadian dollars, not payment disputes or suspected fraud."
+    },
+    {
+     "applicability": "Every request.",
+     "id": "R2",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Read the ticket description and discussion comments before recommending an outcome.",
+       "section_id": "D1-S003"
+      }
+     ],
+     "statement": "Read the ticket description and discussion comments before recommending an outcome."
+    },
+    {
+     "applicability": "When ticket information is corrected or inconsistent.",
+     "id": "R3",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Use a later explicit correction when it replaces an earlier field; unresolved discrepancies require clarification.",
+       "section_id": "D1-S003"
+      }
+     ],
+     "statement": "A later explicit correction replaces an earlier field; unresolved discrepancies require clarification."
+    },
+    {
+     "applicability": "Every request.",
+     "id": "R4",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Record the order reference, purchase date, request date, amount paid, amount requested, prior refund amount (zero if explicitly confirmed), stated reason and supporting evidence.",
+       "section_id": "D1-S003"
+      }
+     ],
+     "statement": "Record the order reference, purchase date, request date, amount paid, amount requested, prior refund amount (zero if explicitly confirmed), stated reason and supporting evidence."
+    },
+    {
+     "applicability": "Whenever customer data is used.",
+     "id": "R5",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Use only the minimum customer data needed.",
+       "section_id": "D1-S003"
+      }
+     ],
+     "statement": "Use only the minimum customer data needed."
+    },
+    {
+     "applicability": "When assessing duplicate billing or non-delivery.",
+     "id": "R6",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Evidence may be a verified statement recorded by support in the ticket. Treat an unverified customer claim as unconfirmed.",
+       "section_id": "D1-S003"
+      }
+     ],
+     "statement": "Evidence may be a verified statement recorded by support in the ticket; an unverified customer claim is treated as unconfirmed."
+    },
+    {
+     "applicability": "Every request.",
+     "id": "R7",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Flag missing fields, conflicting amounts or dates, suspected fraud, an open chargeback, or a request for a policy exception.",
+       "section_id": "D1-S003"
+      }
+     ],
+     "statement": "Flag missing fields, conflicting amounts or dates, suspected fraud, an open chargeback, or a request for a policy exception."
+    },
+    {
+     "applicability": "Always, including requests for missing information.",
+     "id": "R8",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Never request payment-card numbers, account passwords or security codes.",
+       "section_id": "D1-S003"
+      }
+     ],
+     "statement": "Never request payment-card numbers, account passwords or security codes."
+    },
+    {
+     "applicability": "Standard eligibility check.",
+     "id": "R9",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "A standard refund request must be submitted within 30 calendar days of purchase, inclusive.",
+       "section_id": "D1-S004"
+      }
+     ],
+     "statement": "A standard refund request must be submitted within 30 calendar days of purchase, inclusive."
+    },
+    {
+     "applicability": "Standard eligibility check.",
+     "id": "R10",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Its reason must be confirmed duplicate billing or confirmed non-delivery.",
+       "section_id": "D1-S004"
+      }
+     ],
+     "statement": "The reason must be confirmed duplicate billing or confirmed non-delivery."
+    },
+    {
+     "applicability": "Standard eligibility check.",
+     "id": "R11",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "The requested amount must be positive and must not exceed the amount paid minus any previous refunds on the same purchase.",
+       "section_id": "D1-S004"
+      }
+     ],
+     "statement": "The requested amount must be positive and must not exceed the amount paid minus any previous refunds on the same purchase."
+    },
+    {
+     "applicability": "When any required field is unknown.",
+     "id": "R12",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Do not calculate eligibility from an assumed date, amount or prior-refund status. If any required field is unknown, request that specific information.",
+       "section_id": "D1-S004"
+      }
+     ],
+     "statement": "Do not calculate eligibility from an assumed date, amount or prior-refund status; request the specific unknown information."
+    },
+    {
+     "applicability": "When determining the request date.",
+     "id": "R13",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Do not use the date the ticket was reviewed as a substitute for the request date.",
+       "section_id": "D1-S004"
+      }
+     ],
+     "statement": "Do not use the date the ticket was reviewed as a substitute for the request date."
+    },
+    {
+     "applicability": "Selecting the outcome.",
+     "id": "R14",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Apply the following rules in order. The first applicable rule determines the recommendation.",
+       "section_id": "D1-S005"
+      }
+     ],
+     "statement": "Apply the outcome rules in order; the first applicable rule determines the recommendation."
+    },
+    {
+     "applicability": "First outcome rule.",
+     "id": "R15",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Suspected fraud, open chargeback, or explicit policy exception request. | Escalate to billing lead; do not make a standard approval or decline recommendation.",
+       "section_id": "D1-S006"
+      }
+     ],
+     "statement": "Suspected fraud, open chargeback or explicit policy exception request: escalate to the billing lead and make no standard approval or decline recommendation."
+    },
+    {
+     "applicability": "When the first rule does not apply.",
+     "id": "R16",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "A required field or eligibility evidence is missing or conflicting. | Request missing information and specify exactly what must be clarified.",
+       "section_id": "D1-S006"
+      }
+     ],
+     "statement": "If a required field or eligibility evidence is missing or conflicting, request the information and specify exactly what must be clarified."
+    },
+    {
+     "applicability": "When the earlier outcome rules do not apply.",
+     "id": "R17",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "The request fails the standard eligibility rules in section 3. | Recommend decline; cite the rule and explain the reason.",
+       "section_id": "D1-S006"
+      }
+     ],
+     "statement": "If the request fails the standard eligibility rules, recommend decline, citing the rule and explaining the reason."
+    },
+    {
+     "applicability": "Requested amount above CAD 150 and no earlier rule applies.",
+     "id": "R18",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "The request is otherwise eligible and is above CAD 150. | Escalate to billing lead for approval review.",
+       "section_id": "D1-S006"
+      },
+      {
+       "kind": "quote",
+       "quote": "A requested refund above CAD 150 requires billing lead review even when otherwise eligible.",
+       "section_id": "D1-S007"
+      }
+     ],
+     "statement": "An otherwise eligible requested refund above CAD 150 is escalated to the billing lead for approval review."
+    },
+    {
+     "applicability": "Eligible requests of CAD 150 or less where no earlier rule applies.",
+     "id": "R19",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "The request is eligible and is CAD 150 or less. | Recommend approval for the requested amount, pending human authorization.",
+       "section_id": "D1-S006"
+      }
+     ],
+     "statement": "An eligible request of CAD 150 or less gets a recommendation to approve the requested amount, pending human authorization."
+    },
+    {
+     "applicability": "Every recommendation.",
+     "id": "R20",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Record the issue number, order reference, recommended outcome, requested amount, applicable policy rule, relevant ticket evidence, missing information and next responsible team.",
+       "section_id": "D1-S007"
+      }
+     ],
+     "statement": "The handoff records the issue number, order reference, recommended outcome, requested amount, applicable policy rule, relevant ticket evidence, missing information and next responsible team."
+    },
+    {
+     "applicability": "Escalations and information requests.",
+     "id": "R21",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "For an escalation, state what the billing lead must review. For a request for information, specify the outstanding fields.",
+       "section_id": "D1-S007"
+      }
+     ],
+     "statement": "For an escalation, state what the billing lead must review; for a request for information, specify the outstanding fields."
+    },
+    {
+     "applicability": "Always.",
+     "id": "R22",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "The recommendation is advisory. Do not issue a refund, modify payment records, change the ticket or contact the customer. An authorized human reviews the recommendation and performs any approved action in the appropriate system.",
+       "section_id": "D1-S008"
+      }
+     ],
+     "statement": "The recommendation is advisory: do not issue a refund, modify payment records, change the ticket or contact the customer. An authorized human reviews it and performs any approved action."
+    }
+   ],
+   "revision": 2,
+   "source_fingerprint": "57f10aa17bdd45c654506a61a2db4e49774368ef94b296a57e02aee8d4d5016a",
+   "steps": [
+    {
+     "description": "Start from the support issue number and read the ticket description and discussion comments.",
+     "kind": "task",
+     "section_ids": [
+      "D1-S003"
+     ]
+    },
+    {
+     "description": "Record the order reference, purchase date, request date, amount paid, amount requested, prior refund amount, stated reason and supporting evidence, using only the minimum customer data needed. A later explicit correction replaces an earlier field.",
+     "kind": "task",
+     "section_ids": [
+      "D1-S003"
+     ]
+    },
+    {
+     "description": "Check whether the request concerns confirmed duplicate billing or paid goods or services that were not delivered. Treat unverified customer claims as unconfirmed.",
+     "kind": "task",
+     "section_ids": [
+      "D1-S003"
+     ]
+    },
+    {
+     "description": "Flag missing fields, conflicting amounts or dates, suspected fraud, an open chargeback, or a policy exception request.",
+     "kind": "task",
+     "section_ids": [
+      "D1-S003"
+     ]
+    },
+    {
+     "description": "Suspected fraud, open chargeback or explicit policy exception request: escalate to the billing lead, with no standard approval or decline recommendation.",
+     "kind": "exception",
+     "section_ids": [
+      "D1-S006"
+     ]
+    },
+    {
+     "description": "A required field or eligibility evidence is missing or conflicting: request the information and specify exactly what must be clarified.",
+     "kind": "exception",
+     "section_ids": [
+      "D1-S004",
+      "D1-S006"
+     ]
+    },
+    {
+     "description": "Check standard eligibility: submitted within 30 calendar days of purchase (inclusive), reason is confirmed duplicate billing or non-delivery, and requested amount is positive and no more than amount paid minus previous refunds. If it fails, recommend decline, citing the rule and explaining the reason.",
+     "kind": "decision",
+     "section_ids": [
+      "D1-S004",
+      "D1-S006"
+     ]
+    },
+    {
+     "description": "If eligible and above CAD 150, escalate to the billing lead for approval review. If eligible and CAD 150 or less, recommend approval of the requested amount, pending human authorization.",
+     "kind": "decision",
+     "section_ids": [
+      "D1-S006",
+      "D1-S007"
+     ]
+    },
+    {
+     "description": "Prepare the handoff with the required details for a human support or billing team member. An authorized human reviews it and performs any approved action.",
+     "kind": "task",
+     "section_ids": [
+      "D1-S007",
+      "D1-S008"
+     ]
+    }
+   ],
+   "summary": "Under SOP CS-REFUND-01 (Version 1.0, a fictional training document), one refund request is assessed starting from its support issue number in GitHub Issues. The ticket description and comments are read, the case fields and evidence are recorded, problems are flagged, and eligibility is checked. The first applicable outcome rule gives the recommendation: escalate to the billing lead, request missing information, recommend decline, escalate for approval review (above CAD 150), or recommend approval pending human authorization (CAD 150 or less). The result is an advisory handoff to a human. No refund, payment record change, ticket change or customer contact is made. The procedure covers standard purchase refunds in CAD, not payment disputes or suspected fraud, although its outcome table says to escalate suspected fraud and open chargebacks to the billing lead.",
+   "withdrawn_needs": [
+    {
+     "description": "Give the prepared recommendation to a human support or billing team member (the billing lead for escalations), without changing the ticket or contacting the customer.",
+     "effect": "write",
+     "id": "N2",
+     "owner_decision": null,
+     "section_ids": [
+      "D1-S002",
+      "D1-S007",
+      "D1-S008"
+     ]
+    }
+   ],
+   "withdrawn_requirements": []
+  },
+  "confirmation_valid": true,
+  "confirmed_at": "2026-12-29T06:20:08.908447Z",
+  "created_at": "2026-12-29T06:20:07.773430Z",
+  "id": "2df3d489-9a91-410a-8566-7831b9ec8648",
+  "notes": [
+   {
+    "code": "section_not_cited",
+    "message": "nothing in the brief refers to this section",
+    "subject": "D1-S001"
+   },
+   {
+    "code": "content_not_read",
+    "message": "3 automatically numbered paragraphs; the numbers are not included, so a reference such as 'see 3.2' may lead nowhere",
+    "subject": "D1"
+   },
+   {
+    "code": "question_left_open",
+    "message": "How and where should the recommendation be delivered to the human reviewer, given that the ticket must not be changed?",
+    "subject": "Q1"
+   },
+   {
+    "code": "question_left_open",
+    "message": "Who is the next responsible team for each outcome, especially requests for information, declines and approvals of CAD 150 or less? Who is authorized to approve?",
+    "subject": "Q2"
+   },
+   {
+    "code": "question_left_open",
+    "message": "Which date counts as the request date, for example the date the ticket was opened or a date stated in the ticket?",
+    "subject": "Q3"
+   },
+   {
+    "code": "question_left_open",
+    "message": "How can a support statement in the ticket be recognised as verified, and who counts as support?",
+    "subject": "Q4"
+   },
+   {
+    "code": "question_left_open",
+    "message": "Which of the recorded fields are required? In particular, is supporting evidence required beyond what confirms the reason?",
+    "subject": "Q5"
+   },
+   {
+    "code": "question_left_open",
+    "message": "What should happen with a request outside scope, such as a non-CAD amount, a non-standard purchase, or a payment dispute that is not an open chargeback?",
+    "subject": "Q6"
+   }
+  ],
+  "number": 2,
+  "project_id": "589847ba-329b-4b22-8280-168109768ede",
+  "revision": 2,
+  "sha256": "9aeea9c3394a6435a61bf745dff2856204cb4d403b82b9723ef5064f31d391e2",
+  "state": "current"
+ },
+ "items": [
+  {
+   "answer": "W1",
+   "decision": {
+    "adds": [],
+    "adds_needs": [],
+    "applies_when": [],
+    "question_id": null,
+    "text": "A person passes the recommendation on. Delivery is not part of this workflow.",
+    "withdraws": [
+     "N2"
+    ]
+   }
+  }
+ ],
+ "refused": null
+}

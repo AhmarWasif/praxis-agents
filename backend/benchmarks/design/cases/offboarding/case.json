@@ -1,0 +1,13 @@
+{
+  "title": "Employee offboarding",
+  "objective": "Carry out the offboarding of one employee: disable access, recover equipment and close the case.",
+  "familiarity": "new_same_author",
+  "documents": [
+    {
+      "file": "employee_offboarding_policy.md",
+      "sent_as": "upload"
+    }
+  ],
+  "run_facts": {},
+  "owner_rounds": 0
+}

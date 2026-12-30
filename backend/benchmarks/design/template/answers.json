@@ -1,0 +1,21 @@
+{
+  "answers": [
+    {
+      "id": "W1",
+      "about": "Two requests for the same time",
+      "text": "The earlier request gets the room.",
+      "adds": [
+        {
+          "statement": "If two requests ask for the same room and time, the earlier request gets it.",
+          "applicability": "Requests that overlap."
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "about": "Booking",
+      "text": "The front desk books the room. It is not part of this workflow.",
+      "may_withdraw": true
+    }
+  ]
+}

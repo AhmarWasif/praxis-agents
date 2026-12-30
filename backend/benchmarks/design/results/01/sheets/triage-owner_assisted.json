@@ -1,0 +1,47 @@
+{
+  "case": "triage",
+  "phase": "owner_assisted",
+  "assessor": "TODO",
+  "minutes": "TODO",
+  "needs": {
+    "X1": "TODO",
+    "X2": "TODO",
+    "X3": "TODO"
+  },
+  "ambiguities": {
+    "A1": "TODO",
+    "A2": "TODO",
+    "A3": "TODO"
+  },
+  "resolutions": {},
+  "planted": [],
+  "blockers": [],
+  "approval_declined": null,
+  "scores": {
+    "requirements_coverage": {
+      "score": "TODO",
+      "reason": ""
+    },
+    "source_fidelity": {
+      "score": "TODO",
+      "reason": ""
+    },
+    "tool_selection": {
+      "score": "TODO",
+      "reason": ""
+    },
+    "architecture": {
+      "score": "TODO",
+      "reason": ""
+    },
+    "ambiguity_detection": {
+      "score": "TODO",
+      "reason": ""
+    },
+    "approval_readiness": {
+      "score": "TODO",
+      "reason": ""
+    }
+  },
+  "observations": ""
+}

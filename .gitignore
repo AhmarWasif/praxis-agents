@@ -1,0 +1,22 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Frontend
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+frontend/openapi.json
+frontend/test-results/
+frontend/playwright-report/
+.next-test/

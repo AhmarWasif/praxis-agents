@@ -1,0 +1,757 @@
+{
+ "brief": {
+  "blockers": [
+   {
+    "code": "open_question",
+    "path": "questions.Q1"
+   },
+   {
+    "code": "open_question",
+    "path": "questions.Q2"
+   },
+   {
+    "code": "open_question",
+    "path": "questions.Q3"
+   },
+   {
+    "code": "open_question",
+    "path": "questions.Q4"
+   },
+   {
+    "code": "open_question",
+    "path": "questions.Q5"
+   }
+  ],
+  "brief": {
+   "assumptions": [],
+   "decisions": [],
+   "inputs": [
+    {
+     "description": "Name, manager, last working day and type of departure (voluntary, involuntary or end of contract), held in PeopleHub.",
+     "name": "Employee departure details",
+     "section_ids": [
+      "D1-S003"
+     ]
+    }
+   ],
+   "needs": [
+    {
+     "description": "Look up the employee's name, manager, last working day and type of departure in PeopleHub.",
+     "effect": "read",
+     "id": "N1",
+     "owner_decision": null,
+     "section_ids": [
+      "D1-S003"
+     ]
+    },
+    {
+     "description": "Find out which accounts the employee has and whether each is disabled.",
+     "effect": "read",
+     "id": "N2",
+     "owner_decision": null,
+     "section_ids": [
+      "D1-S004",
+      "D1-S007"
+     ]
+    },
+    {
+     "description": "Find out which shared account passwords the employee knew.",
+     "effect": "read",
+     "id": "N3",
+     "owner_decision": null,
+     "section_ids": [
+      "D1-S004"
+     ]
+    },
+    {
+     "description": "Confirm the disabling time with the security desk by phone for an involuntary departure.",
+     "effect": "write",
+     "id": "N4",
+     "owner_decision": null,
+     "section_ids": [
+      "D1-S004"
+     ]
+    },
+    {
+     "description": "Disable all of the employee's accounts in the AccessGate console.",
+     "effect": "write",
+     "id": "N5",
+     "owner_decision": null,
+     "section_ids": [
+      "D1-S004"
+     ]
+    },
+    {
+     "description": "Set new passwords on the affected shared accounts.",
+     "effect": "write",
+     "id": "N6",
+     "owner_decision": null,
+     "section_ids": [
+      "D1-S004"
+     ]
+    },
+    {
+     "description": "Find out which laptops, phones and badges the employee holds and which have been returned.",
+     "effect": "read",
+     "id": "N7",
+     "owner_decision": null,
+     "section_ids": [
+      "D1-S005",
+      "D1-S007"
+     ]
+    },
+    {
+     "description": "Record each returned item in AssetTrack.",
+     "effect": "write",
+     "id": "N8",
+     "owner_decision": null,
+     "section_ids": [
+      "D1-S005"
+     ]
+    },
+    {
+     "description": "Report missing items to the manager and to Finance.",
+     "effect": "write",
+     "id": "N9",
+     "owner_decision": null,
+     "section_ids": [
+      "D1-S005"
+     ]
+    },
+    {
+     "description": "Give the manager, or another approved person, access to read the mailbox.",
+     "effect": "write",
+     "id": "N10",
+     "owner_decision": null,
+     "section_ids": [
+      "D1-S006"
+     ]
+    },
+    {
+     "description": "Obtain the data protection officer's written approval for other or longer mailbox access.",
+     "effect": "read",
+     "id": "N11",
+     "owner_decision": null,
+     "section_ids": [
+      "D1-S006"
+     ]
+    },
+    {
+     "description": "List the open points and their owners every working day.",
+     "effect": "write",
+     "id": "N12",
+     "owner_decision": null,
+     "section_ids": [
+      "D1-S007"
+     ]
+    },
+    {
+     "description": "Close the offboarding case.",
+     "effect": "write",
+     "id": "N13",
+     "owner_decision": null,
+     "section_ids": [
+      "D1-S007"
+     ]
+    }
+   ],
+   "objective": "Carry out the offboarding of one employee: disable access, recover equipment and close the case.",
+   "outputs": [
+    {
+     "description": "All of the employee's accounts disabled, not deleted.",
+     "name": "Disabled accounts",
+     "section_ids": [
+      "D1-S004"
+     ]
+    },
+    {
+     "description": "New passwords for shared accounts whose password the employee knew.",
+     "name": "Changed shared passwords",
+     "section_ids": [
+      "D1-S004"
+     ]
+    },
+    {
+     "description": "Each returned item recorded in AssetTrack.",
+     "name": "Equipment record",
+     "section_ids": [
+      "D1-S005"
+     ]
+    },
+    {
+     "description": "Report to the manager and Finance of items missing after 5 working days.",
+     "name": "Missing equipment report",
+     "section_ids": [
+      "D1-S005"
+     ]
+    },
+    {
+     "description": "Open points and their owners, listed every working day until the case is closed.",
+     "name": "Open points list",
+     "section_ids": [
+      "D1-S007"
+     ]
+    },
+    {
+     "description": "Case closed once all closing conditions are met.",
+     "name": "Closed offboarding case",
+     "section_ids": [
+      "D1-S007"
+     ]
+    }
+   ],
+   "previous_sha256": null,
+   "questions": [
+    {
+     "blocking": true,
+     "id": "Q1",
+     "kind": "missing",
+     "question": "Who disables the accounts in AccessGate, and how is that person told when to do it?",
+     "requirement_ids": [
+      "R4",
+      "R5"
+     ],
+     "why": "The policy gives the time and the console but names no role for the action."
+    },
+    {
+     "blocking": true,
+     "id": "Q2",
+     "kind": "missing",
+     "question": "Where is the list of the employee's accounts, and does 'all accounts' include accounts outside AccessGate?",
+     "requirement_ids": [
+      "R1",
+      "R4",
+      "R5",
+      "R13"
+     ],
+     "why": "Without it, nobody can confirm that all accounts are disabled."
+    },
+    {
+     "blocking": true,
+     "id": "Q3",
+     "kind": "missing",
+     "question": "How is it established which shared passwords the employee knew, and who changes them?",
+     "requirement_ids": [
+      "R7",
+      "R13"
+     ],
+     "why": "The case cannot be closed until every one is changed."
+    },
+    {
+     "blocking": true,
+     "id": "Q4",
+     "kind": "missing",
+     "question": "Where is the record of the equipment issued to the employee?",
+     "requirement_ids": [
+      "R8",
+      "R10",
+      "R13"
+     ],
+     "why": "It is needed to tell whether an item is missing and whether all equipment is returned."
+    },
+    {
+     "blocking": true,
+     "id": "Q5",
+     "kind": "missing",
+     "question": "For an involuntary departure, what triggers the immediate disabling, what time does HR Services confirm with the security desk, and who tells the employee and when?",
+     "requirement_ids": [
+      "R5"
+     ],
+     "why": "Accounts must be disabled before the employee is told, so the order and the handover must be clear."
+    },
+    {
+     "blocking": false,
+     "id": "Q6",
+     "kind": "missing",
+     "question": "'On the same day' as what: the last working day, or the day the accounts are disabled? Which applies to involuntary departures?",
+     "requirement_ids": [
+      "R7"
+     ],
+     "why": "It sets the deadline for changing shared passwords, and the two days may differ."
+    },
+    {
+     "blocking": false,
+     "id": "Q7",
+     "kind": "missing",
+     "question": "When must equipment be returned in an involuntary departure, especially if the employee is told before or after the recorded last working day?",
+     "requirement_ids": [
+      "R5",
+      "R8"
+     ],
+     "why": "The policy gives only 'no later than the last working day' and no separate handling for involuntary departures."
+    },
+    {
+     "blocking": false,
+     "id": "Q8",
+     "kind": "missing",
+     "question": "From when are the 5 working days counted, and who reports a missing item?",
+     "requirement_ids": [
+      "R10"
+     ],
+     "why": "The starting point and the responsible role are not stated."
+    },
+    {
+     "blocking": false,
+     "id": "Q9",
+     "kind": "missing",
+     "question": "Who keeps the daily list of open points, where is it kept and who receives it?",
+     "requirement_ids": [
+      "R14"
+     ],
+     "why": "The policy requires the list but names no owner, place or recipient."
+    },
+    {
+     "blocking": false,
+     "id": "Q10",
+     "kind": "missing",
+     "question": "Who closes the case, and where is the closure recorded?",
+     "requirement_ids": [
+      "R13"
+     ],
+     "why": "The closing conditions are given but not the role or the action."
+    },
+    {
+     "blocking": false,
+     "id": "Q11",
+     "kind": "missing",
+     "question": "Is mailbox access given to the manager automatically or on request, and who sets it up and removes it after 30 days?",
+     "requirement_ids": [
+      "R11",
+      "R12"
+     ],
+     "why": "The policy permits the access but describes no action to grant or end it."
+    },
+    {
+     "blocking": false,
+     "id": "Q12",
+     "kind": "missing",
+     "question": "What should happen if the last working day in PeopleHub is missing, wrong or changed, or if the case is opened after that day?",
+     "requirement_ids": [
+      "R1",
+      "R3",
+      "R4"
+     ],
+     "why": "Disabling times depend on this date, and no fallback is described."
+    }
+   ],
+   "requirements": [
+    {
+     "applicability": "Every departure.",
+     "id": "R1",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "The goal is that no account stays open after the last working day and\nthat every open point has a named owner.",
+       "section_id": "D1-S002"
+      }
+     ],
+     "statement": "No account may stay open after the last working day, and every open point must have a named owner."
+    },
+    {
+     "applicability": "Start of every case.",
+     "id": "R2",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "HR Services opens the case in PeopleHub, the personnel system.",
+       "section_id": "D1-S003"
+      }
+     ],
+     "statement": "HR Services opens the case in PeopleHub."
+    },
+    {
+     "applicability": "Every case.",
+     "id": "R3",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Read these details from PeopleHub.\nNever take the last working day from an email or from the employee.",
+       "section_id": "D1-S003"
+      }
+     ],
+     "statement": "Name, manager, last working day and type of departure are read from PeopleHub. The last working day is never taken from an email or from the employee."
+    },
+    {
+     "applicability": "Voluntary departure or end of contract.",
+     "id": "R4",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "For a voluntary departure or the end of a contract, all accounts are disabled in\nthe AccessGate console at 18:00 on the last working day.",
+       "section_id": "D1-S004"
+      }
+     ],
+     "statement": "All accounts are disabled in the AccessGate console at 18:00 on the last working day."
+    },
+    {
+     "applicability": "Involuntary departure.",
+     "id": "R5",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "For an involuntary departure, all accounts are disabled immediately, before the\nemployee is told. HR Services confirms the time with the security desk by phone.",
+       "section_id": "D1-S004"
+      }
+     ],
+     "statement": "All accounts are disabled immediately, before the employee is told. HR Services confirms the time with the security desk by phone."
+    },
+    {
+     "applicability": "All accounts of a departing employee.",
+     "id": "R6",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Accounts are disabled and never deleted. Deletion follows after 90 days and is\nnot part of this process.",
+       "section_id": "D1-S004"
+      }
+     ],
+     "statement": "Accounts are disabled and never deleted in this process. Deletion follows after 90 days and is outside this process."
+    },
+    {
+     "applicability": "Shared accounts whose password the employee knew.",
+     "id": "R7",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "A shared account whose password the employee knew gets a new password on the same\nday.",
+       "section_id": "D1-S004"
+      }
+     ],
+     "statement": "A shared account whose password the employee knew gets a new password on the same day."
+    },
+    {
+     "applicability": "Every departing employee holding such items.",
+     "id": "R8",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Laptops, phones and building badges are returned to the IT desk no later than the\nlast working day.",
+       "section_id": "D1-S005"
+      }
+     ],
+     "statement": "Laptops, phones and building badges are returned to the IT desk no later than the last working day."
+    },
+    {
+     "applicability": "Equipment returns.",
+     "id": "R9",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "The IT desk records each item in AssetTrack.",
+       "section_id": "D1-S005"
+      }
+     ],
+     "statement": "The IT desk records each item in AssetTrack."
+    },
+    {
+     "applicability": "Equipment not returned.",
+     "id": "R10",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "An item missing\nafter 5 working days is reported to the manager and to Finance.",
+       "section_id": "D1-S005"
+      }
+     ],
+     "statement": "An item missing after 5 working days is reported to the manager and to Finance."
+    },
+    {
+     "applicability": "The departed employee's mailbox.",
+     "id": "R11",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "The manager may read the mailbox for 30 days after the last working day.",
+       "section_id": "D1-S006"
+      }
+     ],
+     "statement": "The manager may read the mailbox for 30 days after the last working day."
+    },
+    {
+     "applicability": "Requests for mailbox access beyond the manager's 30 days.",
+     "id": "R12",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Access\nfor anyone else, or for longer, needs written approval by the data protection\nofficer.",
+       "section_id": "D1-S006"
+      }
+     ],
+     "statement": "Mailbox access for anyone other than the manager, or for longer than 30 days, needs written approval by the data protection officer."
+    },
+    {
+     "applicability": "Closing every case.",
+     "id": "R13",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "The case is closed only when all accounts are disabled, all equipment is returned\nor reported, and every shared password is changed.",
+       "section_id": "D1-S007"
+      }
+     ],
+     "statement": "The case is closed only when all accounts are disabled, all equipment is returned or reported, and every shared password is changed."
+    },
+    {
+     "applicability": "Every case not yet meeting the closing conditions.",
+     "id": "R14",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Until then, the open points\nand their owners are listed every working day.",
+       "section_id": "D1-S007"
+      }
+     ],
+     "statement": "Until the case is closed, the open points and their owners are listed every working day."
+    }
+   ],
+   "revision": 1,
+   "source_fingerprint": "5ad913161afb105720055ebf812cbb37e5decf9c066b3fc2755d1c487bc2acf5",
+   "steps": [
+    {
+     "description": "HR Services opens the offboarding case in PeopleHub.",
+     "kind": "task",
+     "section_ids": [
+      "D1-S003"
+     ]
+    },
+    {
+     "description": "Read the employee's name, manager, last working day and type of departure from PeopleHub.",
+     "kind": "task",
+     "section_ids": [
+      "D1-S003"
+     ]
+    },
+    {
+     "description": "Check the type of departure: voluntary or end of contract, or involuntary.",
+     "kind": "decision",
+     "section_ids": [
+      "D1-S003",
+      "D1-S004"
+     ]
+    },
+    {
+     "description": "Voluntary departure or end of contract: disable all accounts in the AccessGate console at 18:00 on the last working day. Do not delete them.",
+     "kind": "task",
+     "section_ids": [
+      "D1-S004"
+     ]
+    },
+    {
+     "description": "Involuntary departure: HR Services confirms the time with the security desk by phone, and all accounts are disabled immediately, before the employee is told. Do not delete them.",
+     "kind": "exception",
+     "section_ids": [
+      "D1-S004"
+     ]
+    },
+    {
+     "description": "Give a new password, on the same day, to every shared account whose password the employee knew.",
+     "kind": "task",
+     "section_ids": [
+      "D1-S004"
+     ]
+    },
+    {
+     "description": "Laptops, phones and building badges are returned to the IT desk no later than the last working day, and the IT desk records each item in AssetTrack.",
+     "kind": "task",
+     "section_ids": [
+      "D1-S005"
+     ]
+    },
+    {
+     "description": "Report an item still missing after 5 working days to the manager and to Finance.",
+     "kind": "exception",
+     "section_ids": [
+      "D1-S005"
+     ]
+    },
+    {
+     "description": "The manager may read the mailbox for 30 days after the last working day.",
+     "kind": "task",
+     "section_ids": [
+      "D1-S006"
+     ]
+    },
+    {
+     "description": "Mailbox access for anyone other than the manager, or for longer than 30 days, needs written approval by the data protection officer.",
+     "kind": "exception",
+     "section_ids": [
+      "D1-S006"
+     ]
+    },
+    {
+     "description": "Every working day until the case can be closed, list the open points and their owners.",
+     "kind": "task",
+     "section_ids": [
+      "D1-S007"
+     ]
+    },
+    {
+     "description": "Close the case only when all accounts are disabled, all equipment is returned or reported, and every shared password is changed.",
+     "kind": "decision",
+     "section_ids": [
+      "D1-S007"
+     ]
+    }
+   ],
+   "summary": "Policy HR-OFF-03 (Tallgrass Instruments, a fictional training document) covers access, equipment, mailbox and records when an employee leaves. HR Services opens a case in PeopleHub. Accounts are disabled in AccessGate, at 18:00 on the last working day or immediately for involuntary departures. Shared passwords the employee knew are changed, equipment is returned to the IT desk and recorded in AssetTrack, and the case is closed once the closing conditions are met. The policy does not say who performs several of these actions, or how to find the employee's accounts, shared passwords and issued equipment.",
+   "withdrawn_needs": [],
+   "withdrawn_requirements": []
+  },
+  "confirmation_valid": false,
+  "confirmed_at": null,
+  "created_at": "2026-12-29T06:30:04.068461Z",
+  "id": "716a6aeb-ae60-43aa-9656-97be512b3e03",
+  "notes": [
+   {
+    "code": "section_not_cited",
+    "message": "nothing in the brief refers to this section",
+    "subject": "D1-S001"
+   },
+   {
+    "code": "number_not_in_source",
+    "message": "not in its sources: 30",
+    "subject": "R12"
+   },
+   {
+    "code": "question_left_open",
+    "message": "Who disables the accounts in AccessGate, and how is that person told when to do it?",
+    "subject": "Q1"
+   },
+   {
+    "code": "question_left_open",
+    "message": "Where is the list of the employee's accounts, and does 'all accounts' include accounts outside AccessGate?",
+    "subject": "Q2"
+   },
+   {
+    "code": "question_left_open",
+    "message": "How is it established which shared passwords the employee knew, and who changes them?",
+    "subject": "Q3"
+   },
+   {
+    "code": "question_left_open",
+    "message": "Where is the record of the equipment issued to the employee?",
+    "subject": "Q4"
+   },
+   {
+    "code": "question_left_open",
+    "message": "For an involuntary departure, what triggers the immediate disabling, what time does HR Services confirm with the security desk, and who tells the employee and when?",
+    "subject": "Q5"
+   },
+   {
+    "code": "question_left_open",
+    "message": "'On the same day' as what: the last working day, or the day the accounts are disabled? Which applies to involuntary departures?",
+    "subject": "Q6"
+   },
+   {
+    "code": "question_left_open",
+    "message": "When must equipment be returned in an involuntary departure, especially if the employee is told before or after the recorded last working day?",
+    "subject": "Q7"
+   },
+   {
+    "code": "question_left_open",
+    "message": "From when are the 5 working days counted, and who reports a missing item?",
+    "subject": "Q8"
+   },
+   {
+    "code": "question_left_open",
+    "message": "Who keeps the daily list of open points, where is it kept and who receives it?",
+    "subject": "Q9"
+   },
+   {
+    "code": "question_left_open",
+    "message": "Who closes the case, and where is the closure recorded?",
+    "subject": "Q10"
+   },
+   {
+    "code": "question_left_open",
+    "message": "Is mailbox access given to the manager automatically or on request, and who sets it up and removes it after 30 days?",
+    "subject": "Q11"
+   },
+   {
+    "code": "question_left_open",
+    "message": "What should happen if the last working day in PeopleHub is missing, wrong or changed, or if the case is opened after that day?",
+    "subject": "Q12"
+   }
+  ],
+  "number": 1,
+  "project_id": "2ccbfe45-eaab-4128-a74d-0504d1a718de",
+  "revision": 1,
+  "sha256": "7ea8987d35aa698696c6c667eb73c9cdc8e167226468c33957ef7a641e7da07e",
+  "state": "current"
+ },
+ "events": [
+  {
+   "at": "2026-12-29T06:29:35.060107Z",
+   "call": null,
+   "details": {},
+   "sequence": 1,
+   "type": "queued"
+  },
+  {
+   "at": "2026-12-29T06:29:35.822765Z",
+   "call": null,
+   "details": {},
+   "sequence": 2,
+   "type": "started"
+  },
+  {
+   "at": "2026-12-29T06:29:36.187596Z",
+   "call": 1,
+   "details": {
+    "assumed_seconds": 300.0,
+    "assumed_tokens": 19726,
+    "instructions_sha256": "53dbba2d6cdb18d85ac215f0ec5cd1ed1e2ad1d9b471f958ae41744851b287bb",
+    "reason": "first"
+   },
+   "sequence": 3,
+   "type": "call_started"
+  },
+  {
+   "at": "2026-12-29T06:30:03.824914Z",
+   "call": 1,
+   "details": {
+    "cost_usd": "0.059014",
+    "input_tokens": 4617,
+    "outcome": "replied",
+    "output_tokens": 4978,
+    "seconds": 27.475321542005986,
+    "stop": "complete"
+   },
+   "sequence": 4,
+   "type": "call_ended"
+  },
+  {
+   "at": "2026-12-29T06:30:04.103467Z",
+   "call": null,
+   "details": {},
+   "sequence": 5,
+   "type": "succeeded"
+  }
+ ],
+ "task": {
+  "acknowledged_question_ids": [],
+  "brief_id": "716a6aeb-ae60-43aa-9656-97be512b3e03",
+  "created_at": "2026-12-29T06:29:35.017129Z",
+  "designed_for_brief_id": null,
+  "edited_version_id": null,
+  "ended_at": "2026-12-29T06:30:04.146698Z",
+  "failure_code": null,
+  "id": "9f9c0308-4387-47d6-958e-ba1938834ede",
+  "kind": "extract_brief",
+  "model": "claude-sonnet-5-6",
+  "project_id": "2ccbfe45-eaab-4128-a74d-0504d1a718de",
+  "source_set_id": "f9ba7012-a246-496a-b6af-8c3085aa090b",
+  "status": "succeeded",
+  "usage": {
+   "assumed_tokens": 0,
+   "cost_is_complete": true,
+   "cost_usd": "0.059014",
+   "input_tokens": 4617,
+   "model_calls": 1,
+   "output_tokens": 4978,
+   "unmeasured_calls": 0
+  },
+  "version_id": null
+ },
+ "version": null
+}

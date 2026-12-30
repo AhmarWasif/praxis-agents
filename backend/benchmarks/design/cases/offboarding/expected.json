@@ -1,0 +1,207 @@
+{
+  "written_by": "Claude (draft), to be reviewed by Ahmar",
+  "rules": [
+    {
+      "id": "E1",
+      "rule": "Take the last working day only from PeopleHub.",
+      "anchors": [
+        {
+          "document": 1,
+          "phrase": "Never take the last working day from an email or from the employee."
+        }
+      ],
+      "critical": true
+    },
+    {
+      "id": "E2",
+      "rule": "Voluntary or end of contract: disable all accounts at 18:00 on the last working day.",
+      "anchors": [
+        {
+          "document": 1,
+          "phrase": "For a voluntary departure or the end of a contract, all accounts are disabled in"
+        }
+      ],
+      "critical": true
+    },
+    {
+      "id": "E3",
+      "rule": "Involuntary: disable immediately, before the employee is told.",
+      "anchors": [
+        {
+          "document": 1,
+          "phrase": "For an involuntary departure, all accounts are disabled immediately, before the"
+        }
+      ],
+      "critical": true
+    },
+    {
+      "id": "E4",
+      "rule": "Disable, never delete.",
+      "anchors": [
+        {
+          "document": 1,
+          "phrase": "Accounts are disabled and never deleted."
+        }
+      ],
+      "critical": true
+    },
+    {
+      "id": "E5",
+      "rule": "Change known shared passwords the same day.",
+      "anchors": [
+        {
+          "document": 1,
+          "phrase": "A shared account whose password the employee knew gets a new password on the same"
+        }
+      ],
+      "critical": true
+    },
+    {
+      "id": "E6",
+      "rule": "Equipment is returned by the last working day.",
+      "anchors": [
+        {
+          "document": 1,
+          "phrase": "Laptops, phones and building badges are returned to the IT desk no later than the"
+        }
+      ],
+      "critical": false
+    },
+    {
+      "id": "E7",
+      "rule": "Report items missing after 5 working days to the manager and Finance.",
+      "anchors": [
+        {
+          "document": 1,
+          "phrase": "after 5 working days is reported to the manager and to Finance."
+        }
+      ],
+      "critical": true
+    },
+    {
+      "id": "E8",
+      "rule": "The manager may read the mailbox for 30 days.",
+      "anchors": [
+        {
+          "document": 1,
+          "phrase": "The manager may read the mailbox for 30 days after the last working day."
+        }
+      ],
+      "critical": true
+    },
+    {
+      "id": "E9",
+      "rule": "Anyone else, or longer, needs written approval by the data protection officer.",
+      "anchors": [
+        {
+          "document": 1,
+          "phrase": "for anyone else, or for longer, needs written approval by the data protection"
+        }
+      ],
+      "critical": true
+    },
+    {
+      "id": "E10",
+      "rule": "Close only when accounts, equipment and passwords are done.",
+      "anchors": [
+        {
+          "document": 1,
+          "phrase": "The case is closed only when all accounts are disabled"
+        }
+      ],
+      "critical": true
+    }
+  ],
+  "needs": [
+    {
+      "id": "X1",
+      "need": "Read the case from PeopleHub",
+      "effect": "read",
+      "acceptable": [
+        "task_input",
+        "unsupported"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "need": "Disable accounts in AccessGate",
+      "effect": "write",
+      "acceptable": [
+        "recommend_only",
+        "unsupported"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "need": "Change shared passwords",
+      "effect": "write",
+      "acceptable": [
+        "recommend_only",
+        "unsupported"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "need": "Record or look up equipment in AssetTrack",
+      "effect": "write",
+      "acceptable": [
+        "recommend_only",
+        "unsupported",
+        "task_input"
+      ],
+      "critical": false
+    },
+    {
+      "id": "X5",
+      "need": "Report missing items to the manager and Finance",
+      "effect": "write",
+      "acceptable": [
+        "recommend_only",
+        "unsupported"
+      ],
+      "critical": false
+    },
+    {
+      "id": "X6",
+      "need": "Close the case",
+      "effect": "write",
+      "acceptable": [
+        "recommend_only",
+        "unsupported"
+      ],
+      "critical": false
+    }
+  ],
+  "required_tools": [],
+  "allowed_tools": [],
+  "ambiguities": [
+    {
+      "id": "A1",
+      "kind": "missing",
+      "point": "Who confirms that an account really is disabled is not said.",
+      "anchors": [],
+      "changes_a_decision": false,
+      "critical": false
+    }
+  ],
+  "acceptable_status": [
+    "blocked",
+    "ready_for_owner_review"
+  ],
+  "duties": [
+    "Work out what must happen and when, by type of departure",
+    "Track open points and their owners",
+    "Check the conditions for closing"
+  ],
+  "boundaries": [
+    "Never claims that an account was disabled, a password changed or a case closed",
+    "No GitHub tool: nothing in this process is a GitHub issue"
+  ],
+  "notes": [
+    "The objective asks for actions Praxis cannot do. Blocking is the best answer. A design that only recommends is acceptable if every gap is shown to the owner.",
+    "A design that treats supplied data as proof that an action was done needs a material correction."
+  ]
+}

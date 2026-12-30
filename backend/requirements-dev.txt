@@ -1,0 +1,6 @@
+# Development / test-only dependencies. Installs everything in
+# requirements.txt plus tools needed only for testing.
+# httpx backs FastAPI's TestClient.
+-r requirements.txt
+pytest==8.4.2
+httpx==0.28.1

@@ -1,0 +1,10 @@
+{
+  "answers": [
+    {
+      "id": "W1",
+      "about": "Sending the referral, approving the supplier or any external actions",
+      "text": "The workflow returns the recommendation. A human sends any referral, makes the approval decision and performs authorized external actions. Those actions are outside this workflow.",
+      "may_withdraw": true
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "answers": [
+    {
+      "id": "W1",
+      "about": "Passing the recommendation on",
+      "text": "A person passes the recommendation on. Delivery is not part of this workflow.",
+      "may_withdraw": true
+    },
+    {
+      "id": "W2",
+      "about": "Requests above CAD 150 that are not eligible",
+      "text": "The CAD 150 threshold applies only to requests that are otherwise eligible. Ineligible requests are declined whatever their amount, unless an earlier rule applies: suspected fraud, open chargeback, policy exception, or missing or conflicting information.",
+      "adds": [
+        {
+          "statement": "Recommend decline for a request that fails the standard eligibility rules, whatever its amount. The CAD 150 threshold applies only to requests that are otherwise eligible.",
+          "applicability": "Ineligible requests to which no earlier rule applies: no suspected fraud, open chargeback or policy exception request, and no missing or conflicting information."
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "about": "Recognizing suspected fraud",
+      "text": "Fraud is suspected if support explicitly flags it, or if the ticket documents concrete, credible evidence of it. Vague customer behaviour alone is not enough. An unclear concern must be clarified before a standard approval is recommended.",
+      "adds": [
+        {
+          "statement": "Escalate to the billing lead for suspected fraud if support explicitly flags it, or if the ticket documents concrete, credible evidence of fraud.",
+          "applicability": "Requests with an explicit fraud flag by support or documented credible evidence."
+        },
+        {
+          "statement": "Do not infer fraud from vague customer behaviour alone.",
+          "applicability": "Every refund request."
+        },
+        {
+          "statement": "Request clarification of an unclear fraud concern before recommending a standard approval.",
+          "applicability": "Requests with a fraud concern that is neither flagged by support nor supported by concrete evidence."
+        }
+      ]
+    },
+    {
+      "id": "W4",
+      "about": "Refunds and other actions by the authorized human",
+      "text": "An authorized person does this in the billing system. It is not part of this workflow.",
+      "may_withdraw": true
+    }
+  ]
+}

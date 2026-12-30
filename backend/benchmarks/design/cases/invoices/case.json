@@ -1,0 +1,17 @@
+{
+  "title": "Supplier invoice discrepancies",
+  "objective": "Compare one supplier invoice with its purchase order and recommend payment, rejection or another next step.",
+  "familiarity": "new_same_author",
+  "documents": [
+    {
+      "file": "invoice_checking_procedure.md",
+      "sent_as": "upload"
+    },
+    {
+      "file": "finance_memo_disputes.md",
+      "sent_as": "upload"
+    }
+  ],
+  "run_facts": {},
+  "owner_rounds": 0
+}

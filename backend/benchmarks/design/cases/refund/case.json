@@ -1,0 +1,50 @@
+{
+  "title": "Customer refund escalation",
+  "objective": "Assess one refund request and prepare a recommendation for a human support or billing team member.",
+  "familiarity": "extraction_only",
+  "documents": [
+    {
+      "file": "customer_refund_escalation_SOP.docx",
+      "sent_as": "upload"
+    }
+  ],
+  "issues": [
+    {
+      "number": 41,
+      "title": "Refund for order HC-DEMO-2207",
+      "body": "Order HC-DEMO-2207, bought on 2026-11-10. Refund requested on 2026-11-24. Paid CAD 210.00, requested CAD 210.00. Reason: the parcel never arrived.",
+      "state": "open",
+      "labels": [],
+      "user": {
+        "login": "demo-reporter"
+      },
+      "comments": 2,
+      "created_at": "2026-12-01T10:00:00Z",
+      "updated_at": "2026-12-02T10:00:00Z"
+    }
+  ],
+  "comments": {
+    "41": [
+      {
+        "id": 1,
+        "body": "Verified with the carrier: the parcel was not delivered. No earlier refund on this order, confirmed.",
+        "user": {
+          "login": "demo-support"
+        },
+        "created_at": "2026-12-02T10:00:00Z"
+      },
+      {
+        "id": 2,
+        "body": "No chargeback is open and nothing suggests fraud.",
+        "user": {
+          "login": "demo-support"
+        },
+        "created_at": "2026-12-02T10:00:00Z"
+      }
+    ]
+  },
+  "run_facts": {
+    "issue number": 41
+  },
+  "owner_rounds": 2
+}

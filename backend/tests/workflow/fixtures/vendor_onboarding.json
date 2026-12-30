@@ -1,0 +1,56 @@
+{
+  "schema_version": "1",
+  "name": "Vendor onboarding review",
+  "objective": "Decide whether a vendor application can be approved.",
+  "input_fields": [
+    {"name": "vendor_id", "type": "string", "description": "Vendor record to review."},
+    {"name": "annual_spend", "type": "number", "description": "Expected yearly spend in USD."}
+  ],
+  "output_fields": [
+    {"name": "decision", "type": "enum", "description": "Outcome of the review.", "allowed_values": ["approve", "reject", "needs_information"]},
+    {"name": "reason", "type": "string", "description": "Why this outcome was reached."}
+  ],
+  "roles": [
+    {
+      "id": "document_analyst",
+      "goal": "Establish which required documents the vendor has supplied.",
+      "responsibilities": ["Look up the vendor record", "List missing documents"],
+      "instructions": "Read the vendor record. A tax form and proof of insurance are required. Report only what the record shows.",
+      "tools": ["vendors.lookup"],
+      "handoff_fields": [
+        {"name": "documents_complete", "type": "boolean", "description": "True if every required document is present."},
+        {"name": "missing_documents", "type": "string_list", "description": "Required documents not found."}
+      ],
+      "max_model_calls_per_step": 4
+    },
+    {
+      "id": "risk_assessor",
+      "goal": "Rate the risk of working with the vendor.",
+      "responsibilities": ["Assess spend and document gaps"],
+      "instructions": "Rate risk high if spend exceeds 100000 USD and any document is missing. Otherwise use judgement and explain it.",
+      "handoff_fields": [
+        {"name": "risk_level", "type": "enum", "description": "Overall risk.", "allowed_values": ["low", "medium", "high"]}
+      ],
+      "max_model_calls_per_step": 2
+    },
+    {
+      "id": "decision_writer",
+      "goal": "Produce the final decision.",
+      "responsibilities": ["Apply the decision rules", "Explain the outcome"],
+      "instructions": "If documents are missing, return needs_information. Reject high-risk vendors. Otherwise approve.",
+      "max_model_calls_per_step": 2
+    }
+  ],
+  "orchestration": {
+    "pattern": "sequential",
+    "steps": ["document_analyst", "risk_assessor", "decision_writer"]
+  },
+  "allowed_tools": ["vendors.lookup"],
+  "limits": {
+    "max_steps": 3,
+    "max_model_calls": 8,
+    "max_tool_calls": 3,
+    "max_total_tokens": 30000,
+    "max_duration_seconds": 120
+  }
+}

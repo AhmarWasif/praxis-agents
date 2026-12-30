@@ -1,0 +1,10 @@
+{
+  "answers": [
+    {
+      "id": "W1",
+      "about": "Scheduling, delivery, approval or implementation",
+      "text": "The workflow returns the advisory review record only. A human routes the record and decides whether to schedule or implement the change outside this workflow.",
+      "may_withdraw": true
+    }
+  ]
+}

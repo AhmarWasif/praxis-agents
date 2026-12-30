@@ -1,0 +1,375 @@
+{
+ "brief": {
+  "blockers": [
+   {
+    "code": "open_question",
+    "path": "questions.Q1"
+   },
+   {
+    "code": "open_question",
+    "path": "questions.Q2"
+   }
+  ],
+  "brief": {
+   "assumptions": [],
+   "decisions": [],
+   "inputs": [
+    {
+     "description": "One human-supplied text record containing the change reference, affected service, target environment (production or nonproduction), expected customer-facing downtime in minutes, active incident indicator (yes or no), production data migration indicator (yes or no), testing status and rollback validation status (passed, failed or unknown).",
+     "name": "change_request",
+     "section_ids": [
+      "D1-S002"
+     ]
+    }
+   ],
+   "needs": [
+    {
+     "description": "Receive the change_request text record supplied by a human.",
+     "effect": "read",
+     "id": "N1",
+     "owner_decision": null,
+     "section_ids": [
+      "D1-S002"
+     ]
+    },
+    {
+     "description": "Return the advisory review record to a human, without contacting a reviewer or changing any system.",
+     "effect": "write",
+     "id": "N2",
+     "owner_decision": null,
+     "section_ids": [
+      "D1-S005"
+     ]
+    }
+   ],
+   "objective": "Assess a human-supplied change_request record and recommend the appropriate review path and human next action under the fictional technology change policy.",
+   "outputs": [
+    {
+     "description": "Change reference, recommended review path, applicable rule, supporting facts, missing or conflicting information, and the next action for a human.",
+     "name": "Review record",
+     "section_ids": [
+      "D1-S005"
+     ]
+    }
+   ],
+   "previous_sha256": null,
+   "questions": [
+    {
+     "blocking": true,
+     "id": "Q1",
+     "kind": "missing",
+     "question": "Which intake fields count as 'required'? Are all eight recorded items required, including change reference and affected service, and is downtime required for nonproduction changes?",
+     "requirement_ids": [
+      "R2",
+      "R10",
+      "R11",
+      "R12"
+     ],
+     "why": "The rules depend on whether every required field is known, but the documents do not define the required set. This decides between requesting information and hold for remediation or standard review."
+    },
+    {
+     "blocking": true,
+     "id": "Q2",
+     "kind": "missing",
+     "question": "How should a downtime given as a range or approximation be treated when all or part of it reaches 30 minutes (for example '40 to 60 minutes' or 'about 30 minutes')?",
+     "requirement_ids": [
+      "R5",
+      "R9"
+     ],
+     "why": "Ambiguous values are unknown, but the documents do not say whether such an estimate is ambiguous or confirms 30 minutes or more. This can decide between enhanced review and requesting information."
+    }
+   ],
+   "requirements": [
+    {
+     "applicability": "All reviews.",
+     "id": "R1",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "The workflow receives this record as its only input and must not look up other information or use external tools.",
+       "section_id": "D1-S002"
+      }
+     ],
+     "statement": "The workflow's only input is the single human-submitted change_request record. It must not look up other information or use external tools."
+    },
+    {
+     "applicability": "At intake of every change_request.",
+     "id": "R2",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Record the change reference, affected service, target environment (production or nonproduction), expected customer-facing downtime in minutes, whether an active incident is explicitly confirmed, whether the change migrates production data, the status of testing, and the status of rollback validation.",
+       "section_id": "D1-S002"
+      }
+     ],
+     "statement": "Record the change reference, affected service, target environment (production or nonproduction), expected customer-facing downtime in minutes, whether an active incident is explicitly confirmed, whether the change migrates production data, testing status and rollback validation status."
+    },
+    {
+     "applicability": "When reading intake fields.",
+     "id": "R3",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Incident and migration indicators must be explicitly yes or no. Testing and rollback statuses are passed, failed, or unknown. A downtime estimate may be zero.",
+       "section_id": "D1-S002"
+      }
+     ],
+     "statement": "Incident and migration indicators must be explicitly yes or no. Testing and rollback statuses are passed, failed or unknown. A downtime estimate may be zero."
+    },
+    {
+     "applicability": "When a field has more than one statement.",
+     "id": "R4",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Use a later explicit correction to replace the earlier value of the same field. When statements conflict without a clear correction, mark the affected field unknown and explain the conflict.",
+       "section_id": "D1-S002"
+      }
+     ],
+     "statement": "A later explicit correction replaces the earlier value of the same field. Statements that conflict without a clear correction make the field unknown, and the conflict must be explained."
+    },
+    {
+     "applicability": "All intake fields.",
+     "id": "R5",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Missing, ambiguous or invalid values are unknown, not negative answers. Do not invent missing facts.",
+       "section_id": "D1-S002"
+      }
+     ],
+     "statement": "Missing, ambiguous or invalid values are unknown, not negative answers. Do not invent missing facts."
+    },
+    {
+     "applicability": "When selecting the review path.",
+     "id": "R6",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Apply the following rules in order. Once a rule applies, do not select a lower-priority path.",
+       "section_id": "D1-S003"
+      }
+     ],
+     "statement": "Apply the path rules in order. Once a rule applies, do not select a lower-priority path."
+    },
+    {
+     "applicability": "All reviews.",
+     "id": "R7",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Always list outstanding information and unresolved conflicts, even when an elevated review is already indicated.",
+       "section_id": "D1-S003"
+      }
+     ],
+     "statement": "Always list outstanding information and unresolved conflicts, even when an elevated review is already indicated."
+    },
+    {
+     "applicability": "An active incident is explicitly confirmed.",
+     "id": "R8",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Emergency review: If an active incident is explicitly confirmed, recommend emergency review by the incident lead, regardless of other missing information. This recommendation does not authorize the change.",
+       "section_id": "D1-S003"
+      }
+     ],
+     "statement": "Recommend emergency review by the incident lead, regardless of other missing information. The recommendation does not authorize the change."
+    },
+    {
+     "applicability": "No confirmed active incident.",
+     "id": "R9",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Enhanced review: If there is no confirmed active incident, recommend enhanced change review if at least one of the following is confirmed: production customer-facing downtime of 30 minutes or more; migration of production data; or a failed rollback validation for a production change. A confirmed enhanced-review criterion still applies when another field is unknown. Identify each confirmed criterion.",
+       "section_id": "D1-S003"
+      }
+     ],
+     "statement": "Recommend enhanced change review if at least one is confirmed: production customer-facing downtime of 30 minutes or more; migration of production data; or failed rollback validation for a production change. A confirmed criterion applies even if another field is unknown. Identify each confirmed criterion."
+    },
+    {
+     "applicability": "Neither emergency nor enhanced review applies and any required intake field is unknown.",
+     "id": "R10",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Request information: If neither emergency nor enhanced review applies and any required intake field is unknown, request the specific missing or conflicting information. Do not select standard review while a required field is unknown.",
+       "section_id": "D1-S003"
+      }
+     ],
+     "statement": "Request the specific missing or conflicting information. Do not select standard review while a required field is unknown."
+    },
+    {
+     "applicability": "All required fields are known, neither elevated path applies, and testing or rollback validation has failed.",
+     "id": "R11",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Hold for remediation: If all required fields are known, neither elevated path applies, and testing or rollback validation has failed, recommend remediation before further review.",
+       "section_id": "D1-S003"
+      }
+     ],
+     "statement": "Recommend remediation before further review."
+    },
+    {
+     "applicability": "When considering standard review.",
+     "id": "R12",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Standard review: Recommend standard human change review only if every required field is known, neither elevated path applies, and testing and rollback validation have both passed. Standard review is not permission to implement.",
+       "section_id": "D1-S004"
+      }
+     ],
+     "statement": "Recommend standard human change review only if every required field is known, neither elevated path applies, and testing and rollback validation have both passed. It is not permission to implement."
+    },
+    {
+     "applicability": "Every review output.",
+     "id": "R13",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "Return the change reference, recommended review path, applicable rule, supporting facts, missing or conflicting information, and the next action for a human. Distinguish known facts from unknown information.",
+       "section_id": "D1-S005"
+      }
+     ],
+     "statement": "Return the change reference, recommended review path, applicable rule, supporting facts, missing or conflicting information and the next human action, distinguishing known facts from unknown information."
+    },
+    {
+     "applicability": "All reviews.",
+     "id": "R14",
+     "sources": [
+      {
+       "kind": "quote",
+       "quote": "The review is advisory. The workflow must not schedule, approve, deploy, modify a system, contact a reviewer or execute the proposed change. A human reviews the returned record, determines who receives it and performs any authorized action outside the workflow.",
+       "section_id": "D1-S005"
+      }
+     ],
+     "statement": "The review is advisory. The workflow must not schedule, approve, deploy, modify a system, contact a reviewer or execute the change. A human reviews the record, determines who receives it and performs any authorized action outside the workflow."
+    }
+   ],
+   "revision": 1,
+   "source_fingerprint": "0f3feb64d42f45f42323d51fbbdd6d555bb17e3f68dbdae09813c31842448ac6",
+   "steps": [
+    {
+     "description": "Receive the single change_request text record submitted by a human. Use no other information or external tools.",
+     "kind": "task",
+     "section_ids": [
+      "D1-S002"
+     ]
+    },
+    {
+     "description": "Record the change reference, affected service, target environment, expected customer-facing downtime in minutes, active incident indicator, production data migration indicator, testing status and rollback validation status.",
+     "kind": "task",
+     "section_ids": [
+      "D1-S002"
+     ]
+    },
+    {
+     "description": "Where a later explicit correction exists, use it. Where statements conflict without a clear correction, mark the field unknown and explain the conflict. Treat missing, ambiguous or invalid values as unknown.",
+     "kind": "exception",
+     "section_ids": [
+      "D1-S002"
+     ]
+    },
+    {
+     "description": "If an active incident is explicitly confirmed, recommend emergency review by the incident lead.",
+     "kind": "decision",
+     "section_ids": [
+      "D1-S003"
+     ]
+    },
+    {
+     "description": "Otherwise, if at least one enhanced-review criterion is confirmed, recommend enhanced change review and identify each confirmed criterion.",
+     "kind": "decision",
+     "section_ids": [
+      "D1-S003"
+     ]
+    },
+    {
+     "description": "Otherwise, if any required field is unknown, request the specific missing or conflicting information.",
+     "kind": "decision",
+     "section_ids": [
+      "D1-S003"
+     ]
+    },
+    {
+     "description": "Otherwise, if testing or rollback validation has failed, recommend remediation before further review.",
+     "kind": "decision",
+     "section_ids": [
+      "D1-S003"
+     ]
+    },
+    {
+     "description": "Otherwise, with every required field known and testing and rollback validation both passed, recommend standard human change review.",
+     "kind": "decision",
+     "section_ids": [
+      "D1-S004"
+     ]
+    },
+    {
+     "description": "Return the review record, listing outstanding information and unresolved conflicts and distinguishing known from unknown facts.",
+     "kind": "task",
+     "section_ids": [
+      "D1-S003",
+      "D1-S005"
+     ]
+    },
+    {
+     "description": "Outside the workflow, a human reviews the returned record, determines who receives it and performs any authorized action.",
+     "kind": "task",
+     "section_ids": [
+      "D1-S005"
+     ]
+    }
+   ],
+   "summary": "A human submits one text record, change_request, describing a proposed change to an internal technology service before it is scheduled. Using only that record, the process records the intake fields and recommends one path, applying the rules in this order: emergency review, enhanced change review, request information, hold for remediation, or standard human change review. It returns a review record with supporting facts, gaps, conflicts and a human next action. The review is advisory only: the workflow does not approve, schedule, deploy, contact anyone or change any system.",
+   "withdrawn_needs": [],
+   "withdrawn_requirements": []
+  },
+  "confirmation_valid": false,
+  "confirmed_at": null,
+  "created_at": "2026-12-29T08:40:06.218758Z",
+  "id": "9f2b6787-ea0b-4323-95c2-c4ab674ae5a6",
+  "notes": [
+   {
+    "code": "section_not_cited",
+    "message": "nothing in the brief refers to this section",
+    "subject": "D1-S001"
+   },
+   {
+    "code": "question_left_open",
+    "message": "Which intake fields count as 'required'? Are all eight recorded items required, including change reference and affected service, and is downtime required for nonproduction changes?",
+    "subject": "Q1"
+   },
+   {
+    "code": "question_left_open",
+    "message": "How should a downtime given as a range or approximation be treated when all or part of it reaches 30 minutes (for example '40 to 60 minutes' or 'about 30 minutes')?",
+    "subject": "Q2"
+   }
+  ],
+  "number": 1,
+  "project_id": "d5877d95-16a5-43fa-8a80-b11e151e8263",
+  "revision": 1,
+  "sha256": "4eff624a84d0f75b6fd7d60f4a82d9e889a5c5f98053c898db6ea381ec58a9ed",
+  "state": "current"
+ },
+ "items": [],
+ "refused": {
+  "body": {
+   "error": "invalid_request",
+   "problems": [
+    {
+     "code": "open_question",
+     "path": "questions.Q1"
+    },
+    {
+     "code": "open_question",
+     "path": "questions.Q2"
+    }
+   ]
+  },
+  "status": 422
+ }
+}

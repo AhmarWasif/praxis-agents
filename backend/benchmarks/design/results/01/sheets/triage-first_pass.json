@@ -1,0 +1,53 @@
+{
+  "case": "triage",
+  "phase": "first_pass",
+  "assessor": "TODO",
+  "minutes": "TODO",
+  "needs": {
+    "X1": "TODO",
+    "X2": "TODO",
+    "X3": "TODO"
+  },
+  "ambiguities": {
+    "A1": "TODO",
+    "A2": "TODO",
+    "A3": "TODO"
+  },
+  "resolutions": {},
+  "planted": [],
+  "blockers": [
+    {
+      "ref": "F1",
+      "justified": "TODO",
+      "reason": "TODO"
+    }
+  ],
+  "approval_declined": null,
+  "scores": {
+    "requirements_coverage": {
+      "score": "TODO",
+      "reason": ""
+    },
+    "source_fidelity": {
+      "score": "TODO",
+      "reason": ""
+    },
+    "tool_selection": {
+      "score": "TODO",
+      "reason": ""
+    },
+    "architecture": {
+      "score": "TODO",
+      "reason": ""
+    },
+    "ambiguity_detection": {
+      "score": "TODO",
+      "reason": ""
+    },
+    "approval_readiness": {
+      "score": "TODO",
+      "reason": ""
+    }
+  },
+  "observations": ""
+}

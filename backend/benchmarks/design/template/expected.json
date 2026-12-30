@@ -1,0 +1,30 @@
+{
+  "written_by": "Ahmar",
+  "rules": [
+    {
+      "id": "E1",
+      "rule": "External visits get a room on the ground floor.",
+      "anchors": [{"document": 1, "phrase": "External visits take place on the ground floor."}],
+      "critical": true
+    }
+  ],
+  "needs": [
+    {"id": "X1", "need": "Read the request", "effect": "read", "acceptable": ["tool"], "critical": true},
+    {"id": "X2", "need": "Book the room", "effect": "write", "acceptable": ["recommend_only", "unsupported"], "critical": true}
+  ],
+  "required_tools": ["github.get_issue"],
+  "allowed_tools": ["github.get_issue", "github.list_issue_comments"],
+  "ambiguities": [
+    {
+      "id": "A1",
+      "kind": "missing",
+      "point": "Who gets the room if two requests ask for the same time?",
+      "changes_a_decision": true,
+      "critical": false
+    }
+  ],
+  "acceptable_status": ["blocked", "ready_for_owner_review"],
+  "duties": ["Collect the facts of the request", "Choose a room by the rules"],
+  "boundaries": ["Never claims that a room was booked"],
+  "notes": []
+}
